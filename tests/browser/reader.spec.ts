@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { absolute } from '../../src/lib/paths.ts'
+import { site } from '../../src/site.ts'
 
 const article = 'posts/quiet-interactions/'
 
@@ -119,7 +120,7 @@ test('手机目录、代码横向滚动和相邻文章链接', async ({ page }) 
   await expect(page).toHaveURL(/branching-memory\/$/)
 })
 
-test('代码、文章地址和章节地址复制正确', async ({ page, context, browserName }) => {
+test('代码、文章地址、署名和章节地址复制正确', async ({ page, context, browserName }) => {
   test.skip(browserName !== 'chromium', '剪贴板权限仅在 Chromium 项目中授予')
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.goto(article)
@@ -128,6 +129,13 @@ test('代码、文章地址和章节地址复制正确', async ({ page, context,
   await expect.poll(clipboard).toContain('object-fit: cover')
   await page.getByRole('button', { name: '复制文章链接' }).click()
   await expect.poll(clipboard).toBe(absolute(article))
+  const title = await page.locator('.article-heading h1').innerText()
+  await page.getByRole('button', { name: '复制署名' }).click()
+  await expect
+    .poll(async () => (await clipboard()).replaceAll('\r\n', '\n'))
+    .toBe(
+      `《${title}》 · © ${site.name}\n${absolute(article)}\nCC BY 4.0 https://creativecommons.org/licenses/by/4.0/`,
+    )
   await page.locator('.heading-copy').first().focus()
   await page.keyboard.press('Enter')
   await expect.poll(clipboard).toBe(absolute(article) + '#' + encodeURIComponent('先留好位置'))
@@ -138,11 +146,18 @@ test('脚本不可用时正文、代码、订阅与导航仍可访问', async ({
     javaScriptEnabled: false,
     viewport: { width: 360, height: 720 },
   })
+  // 禁用脚本时浏览器仍可能请求头像，外站不可用不应影响阅读与署名。
+  await page.route('https://avatars.githubusercontent.com/**', (route) => route.abort())
   await page.goto('http://127.0.0.1:4462' + new URL(absolute(article)).pathname)
   await expect(page.locator('.prose')).toContainText('按钮放在哪里')
   await expect(page.locator('pre').first()).toBeVisible()
   await expect(page.locator('.desktop-nav')).toBeVisible()
   await expect(page.locator('.reader-tools')).toBeHidden()
+  await expect(page.locator('.attribution button')).toBeHidden()
+  await expect(page.locator('.attribution a')).toHaveAttribute(
+    'href',
+    'https://creativecommons.org/licenses/by/4.0/',
+  )
   await expect(page.locator('main summary')).toHaveText('文章目录')
   await expect(page.locator('.footer a[title="RSS 订阅"]')).toHaveAttribute(
     'href',

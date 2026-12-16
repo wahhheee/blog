@@ -7,6 +7,7 @@ import { fromHtml } from 'hast-util-from-html'
 import { visit } from 'unist-util-visit'
 import { dateInShanghai, isPublished, postId } from '../src/lib/content.ts'
 import { absolute, pathTo, postPath } from '../src/lib/paths.ts'
+import { articleLicense } from '../src/lib/licenses.ts'
 import { site } from '../src/site.ts'
 
 const demo = process.argv.includes('--demo')
@@ -23,6 +24,18 @@ const index = (file) => JSON.parse(read(file))
 const sorted = (values) => [...values].sort()
 const expected = []
 const slugs = new Set()
+const feed = read('rss.xml')
+const items = new Map(
+  [...feed.matchAll(/<item>.*?<link>(.*?)<\/link>.*?<\/item>/gs)].map(([item, link]) => [
+    link,
+    item,
+  ]),
+)
+assert.equal(read('license.txt'), readFileSync('LICENSE', 'utf8'), '源码许可与仓库不一致')
+const notices = read('credits.txt')
+for (const project of ['Astro', 'Geist', 'Newsreader', 'Lucide', 'Simple Icons']) {
+  assert.ok(notices.includes(project), `缺少第三方授权说明：${project}`)
+}
 
 for (const file of globSync('**/*.md', { cwd: source })) {
   const id = basename(file, '.md')
@@ -37,6 +50,17 @@ for (const file of globSync('**/*.md', { cwd: source })) {
   if (isPublished({ date, draft: frontmatter.draft === true }, today)) {
     expected.push(id)
     const page = read(`posts/${id}/index.html`)
+    const license = articleLicense(frontmatter.license)
+    const item = items.get(absolute(`posts/${id}/`))
+    assert.ok(
+      item?.includes(`<dc:rights>${license.url ?? license.label}</dc:rights>`),
+      `RSS 许可异常：${id}`,
+    )
+    assert.ok(page.includes(license.label), `缺少文章许可：${id}`)
+    if (license.url) {
+      assert.ok(page.includes(`<link rel="license" href="${license.url}"`), `许可链接异常：${id}`)
+      assert.ok(page.includes(`"license":"${license.url}"`), `结构化数据许可异常：${id}`)
+    } else assert.ok(!page.includes('rel="license"'), `意外授予公开许可：${id}`)
     if (!demo && frontmatter.comments !== false) {
       assert.ok(
         page.includes(`data-thread="post/${frontmatter.discussion ?? id}"`),
@@ -70,11 +94,9 @@ assert.deepEqual(
   '搜索索引与发布清单不符',
 )
 
-const feeds = [...read('rss.xml').matchAll(/<item>.*?<link>(.*?)<\/link>.*?<\/item>/gs)].map(
-  (match) => match[1],
-)
+assert.equal(items.size, (feed.match(/<item>/g) ?? []).length, 'RSS 出现重复或缺少链接的条目')
 assert.deepEqual(
-  sorted(feeds),
+  sorted(items.keys()),
   sorted(expected.map((id) => absolute(`posts/${id}/`))),
   'RSS 与发布清单不符',
 )

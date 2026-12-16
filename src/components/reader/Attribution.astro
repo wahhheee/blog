@@ -1,0 +1,37 @@
+---
+import Copy from '@lucide/astro/icons/copy'
+import type { articleLicense } from '../../lib/licenses'
+import { site } from '../../site'
+
+interface Props {
+  title: string
+  license: ReturnType<typeof articleLicense>
+}
+
+const { title, license } = Astro.props
+const author = `© ${site.name}`
+const source = new URL(Astro.url.pathname, site.origin).href
+const credit = [
+  `《${title}》 · ${author}`,
+  source,
+  license.url ? `${license.label} ${license.url}` : license.label,
+].join('\n')
+---
+
+<footer class="attribution">
+  <p>
+    {author}
+    {' · '}
+    {license.url ? (
+      <a href={license.url} rel="license">
+        {license.label}
+      </a>
+    ) : (
+      license.label
+    )}
+  </p>
+  <button class="more-link" type="button" data-copy={credit}>
+    <Copy size={15} />
+    复制署名
+  </button>
+</footer>

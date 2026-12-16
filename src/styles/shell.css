@@ -263,6 +263,7 @@
 
 .about > p a {
   color: var(--accent);
+  white-space: nowrap;
   text-underline-offset: 4px;
   text-decoration: underline color-mix(in srgb, var(--accent) 42%, transparent);
 }

@@ -10,6 +10,8 @@ import Comments from '../../components/reader/Comments.astro'
 import Contents from '../../components/reader/Contents.astro'
 import MorePosts from '../../components/reader/MorePosts.astro'
 import Tools from '../../components/reader/Tools.astro'
+import Attribution from '../../components/reader/Attribution.astro'
+import { articleLicense } from '../../lib/licenses'
 import { getPosts, summarize, type Post } from '../../lib/posts'
 import { dateLabel, isPublished } from '../../lib/content'
 import { pathTo, tagPath } from '../../lib/paths'
@@ -34,9 +36,15 @@ const { description, characters, minutes } = summarize(post)
 const { Content, headings } = await render(post)
 const contents = headings.filter(({ depth }) => depth === 2 || depth === 3)
 const preview = !isPublished(post.data)
+const license = preview ? undefined : articleLicense(post.data.license)
 ---
 
-<Page title={title} description={description} article={{ date, updated, tags }} noindex={preview}>
+<Page
+  title={title}
+  description={description}
+  article={{ date, updated, tags, license: license?.url }}
+  noindex={preview}
+>
   <div slot="progress" class="reading-progress" aria-hidden="true">
     <span data-progress></span>
   </div>
@@ -82,6 +90,7 @@ const preview = !isPublished(post.data)
           最近更新于 <time datetime={updated}>{dateLabel(updated)}</time>
         </p>
       )}
+      {license && <Attribution title={title} license={license} />}
     </article>
     <MorePosts earlier={earlier} later={later} />
     {comments && <Comments thread={`post/${discussion ?? post.id}`} preview={preview} />}

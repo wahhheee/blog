@@ -8,7 +8,23 @@ import {
   readingStats,
 } from '../../src/lib/content.ts'
 import { absolute, pathTo, postPath, tagPath } from '../../src/lib/paths.ts'
+import { articleLicense } from '../../src/lib/licenses.ts'
 import { site } from '../../src/site.ts'
+
+await test('原创文章默认使用署名许可，单篇可另选许可或保留所有权利', () => {
+  assert.deepEqual(articleLicense(), {
+    label: 'CC BY 4.0',
+    url: 'https://creativecommons.org/licenses/by/4.0/',
+  })
+  assert.deepEqual(articleLicense('CC-BY-NC-SA-4.0'), {
+    label: 'CC BY-NC-SA 4.0',
+    url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+  })
+  assert.deepEqual(articleLicense('all-rights-reserved'), {
+    label: '保留所有权利',
+    url: undefined,
+  })
+})
 
 await test('发布边界使用上海时区的自然日', () => {
   assert.equal(dateInShanghai(new Date('2026-12-31T15:59:59Z')), '2026-12-31')

@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content'
 import { glob } from 'astro/loaders'
 import { z } from 'astro/zod'
 import { postId } from './lib/content'
+import { defaultLicense, licenseIds } from './lib/licenses'
 import { emptyBuild, source } from './lib/source'
 
 const date = z.preprocess(
@@ -36,6 +37,7 @@ const posts = defineCollection({
       draft: z.boolean().default(false),
       pinned: z.boolean().default(false),
       comments: z.boolean().default(true),
+      license: z.enum(licenseIds).default(defaultLicense),
       discussion: z.string().regex(postId).optional(),
     })
     .refine(({ date, updated }) => !updated || updated >= date, {

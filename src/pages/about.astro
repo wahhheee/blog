@@ -7,8 +7,10 @@ import PageTitle from '../components/ui/PageTitle.astro'
 import GitHub from '../components/ui/GitHub.astro'
 import { about, aboutDescription, site } from '../site'
 import { pathTo } from '../lib/paths'
+import { articleLicense } from '../lib/licenses'
 
 const { bio, now } = about
+const license = articleLicense()
 ---
 
 <Page title="关于" description={aboutDescription()}>
@@ -40,9 +42,15 @@ const { bio, now } = about
       想聊聊文章或项目，可以去<a href={pathTo('guestbook/')}>留言</a>。留言和评论通过 GitHub
       Discussions 公开显示。
     </p>
+    <h2 id="licenses">许可与转载</h2>
     <p>
-      英文字体选用 Geist 和 Newsreader，图标来自 Lucide 和 Simple Icons。
-      <a href={pathTo('credits.txt')}>查看授权说明</a>。
+      原创文章默认采用 <a href={license.url}>{license.label}</a>，单篇另有标注的除外。
+      转载请注明作者和原文出处，附上许可链接。如有修改，请一并说明。
+    </p>
+    <p>
+      博客源码采用 <a href={pathTo('license.txt')}>MIT 许可</a>。Geist、Newsreader 字体和
+      Lucide、Simple Icons 图标等第三方资源遵循各自的许可。
+      <a href={pathTo('credits.txt')}>查看第三方授权说明</a>。
     </p>
     <div class="about-links">
       <a class="text-link" href={site.github}>

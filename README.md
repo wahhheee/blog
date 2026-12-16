@@ -4,6 +4,12 @@
 
 用 Astro 与 Markdown 写作，GitHub Pages 托管，评论保存在 GitHub Discussions。文章、元数据、搜索索引、订阅源与站点地图由同一份内容生成。
 
+## 许可
+
+- **博客源码**采用 [MIT 许可](LICENSE)，包括组件、样式、脚本和构建配置。
+- **已发布的原创文章**默认采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)，单篇另有标注的除外。分享时请署名 wahhheee，保留原文和许可链接，修改过的内容请注明。详见[文章许可](posts/LICENSE)。
+- **第三方资源**遵循各自的许可，详见[随站点发布的授权说明](https://wahhheee.github.io/blog/credits.txt)。
+
 ## 写第一篇文章
 
 开发环境建议使用 `.node-version` 中的 Node.js 和 `package.json` 指定的 pnpm 版本。
@@ -38,6 +44,9 @@ draft: true
 | `pinned`        | 设为 `true` 后在首页优先展示                             |
 | `comments`      | 默认开启。设为 `false` 可关闭单篇评论                    |
 | `discussion`    | 仅在需要继承旧评论时指定旧标识                           |
+| `license`       | 省略时使用 `CC-BY-4.0`，可按篇指定其他许可               |
+
+文末的“复制署名”会带上标题、作者、原文地址和许可。单篇需要不同许可时，在文件顶部写入 `license: CC-BY-NC-4.0` 等即可。支持 `CC-BY-4.0`、`CC-BY-SA-4.0`、`CC-BY-ND-4.0`、`CC-BY-NC-4.0`、`CC-BY-NC-SA-4.0`、`CC-BY-NC-ND-4.0` 和 `all-rights-reserved`（保留所有权利）。请在首次发布前选好许可，后续修改不会撤销此前已授予的 CC 许可。
 
 **公开仓库里的草稿源文件仍然公开。** 不想公开的内容请保留在本地，不要推送。示例只在 `pnpm demo` 与测试构建中读取。正式构建不会发布草稿、未来日期或示例文章。
 

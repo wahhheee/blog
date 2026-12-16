@@ -33,13 +33,11 @@ export function summarize(post: Post) {
   return summary
 }
 
-export async function getPosts(): Promise<Post[]> {
+export async function getPosts({ publishedOnly = false } = {}): Promise<Post[]> {
   if (emptyBuild) return []
   const today = dateInShanghai()
-  const posts = await getCollection(
-    'posts',
-    ({ data }) => (!demo && import.meta.env.DEV) || isPublished(data, today),
-  )
+  const preview = !publishedOnly && !demo && import.meta.env.DEV
+  const posts = await getCollection('posts', ({ data }) => preview || isPublished(data, today))
   const threads = new Set<string>()
   for (const { id, data } of posts) {
     const thread = data.discussion ?? id

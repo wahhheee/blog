@@ -13,7 +13,12 @@ import '../styles/motion.css'
 interface Props {
   title?: string
   description?: string
-  article?: { date: string; updated?: string | undefined; tags: string[] }
+  article?: {
+    date: string
+    updated?: string | undefined
+    tags: string[]
+    license: string | undefined
+  }
   noindex?: boolean
 }
 const { title, description = site.description, article, noindex = false } = Astro.props
@@ -32,6 +37,7 @@ const schema = {
     datePublished: article.date,
     dateModified: article.updated ?? article.date,
     keywords: article.tags,
+    license: article.license,
   }),
 }
 ---
@@ -51,6 +57,7 @@ const schema = {
       <meta name="robots" content="noindex,nofollow" />
     )}
     {!noindex && <link rel="canonical" href={canonical} />}
+    {article?.license && <link rel="license" href={article.license} />}
     <link rel="icon" href={pathTo('favicon.svg')} type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={site.name} href={absolute('rss.xml')} />
     <link rel="sitemap" href={absolute('sitemap-index.xml')} />
