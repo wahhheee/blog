@@ -5,7 +5,7 @@ import { resolve } from 'node:path'
 export function GET() {
   const assets = [
     ['Geist', '@fontsource-variable/geist', 'LICENSE'],
-    ['Newsreader', '@fontsource-variable/newsreader', 'LICENSE'],
+    ['Newsreader', '@fontsource/newsreader', 'LICENSE'],
     ['Lucide', '@lucide/astro', 'LICENSE'],
     ['Simple Icons', 'simple-icons', 'LICENSE.md'],
   ] as const

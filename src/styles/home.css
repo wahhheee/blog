@@ -17,7 +17,7 @@
 .intro em {
   position: relative;
   top: 0.065em;
-  font: italic 520 1.54em/1 var(--serif);
+  font: italic 500 1.54em/1 var(--serif);
   letter-spacing: -0.065em;
 }
 
@@ -27,6 +27,7 @@
 }
 
 .intro p {
+  text-wrap: balance;
   margin-top: 1.35rem;
   font-size: 1.1rem;
   line-height: 1.85;

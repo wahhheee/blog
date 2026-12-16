@@ -1,6 +1,6 @@
 export const site = {
   name: 'wahhheee',
-  description: '写代码，做些有趣的小工具，偶尔记录生活。',
+  description: '写代码，做些小工具，也写写生活。',
   lang: 'zh-CN',
   origin: 'https://wahhheee.github.io',
   base: '/blog',

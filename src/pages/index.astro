@@ -8,12 +8,21 @@ import EmptyPosts from '../components/ui/EmptyPosts.astro'
 import { getPosts } from '../lib/posts'
 import { pathTo } from '../lib/paths'
 import '../styles/home.css'
+import signature from '@fontsource/newsreader/files/newsreader-latin-500-italic.woff2?url'
 
 const posts = await getPosts()
 const featured = posts.sort((a, b) => Number(b.data.pinned) - Number(a.data.pinned)).slice(0, 6)
 ---
 
 <Page>
+  <link
+    slot="head"
+    rel="preload"
+    as="font"
+    type="font/woff2"
+    href={signature}
+    crossorigin="anonymous"
+  />
   <Intro />
   {featured.length > 0 && (
     <Section title="最新文章" href={pathTo('archive/')} action="全部文章">
