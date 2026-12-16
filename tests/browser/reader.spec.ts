@@ -1,0 +1,113 @@
+import { test, expect } from '@playwright/test'
+import { absolute } from '../../src/lib/paths.ts'
+
+const article = 'posts/quiet-interactions/'
+
+test('收藏可跨页面增删，正常打开从头开始，书架可回到阅读位置', async ({ page }) => {
+  await page.goto('./')
+  const save = page.locator('.save-button').first()
+  await save.click()
+  await expect(save).toHaveAttribute('aria-pressed', 'true')
+  await page.locator('.post-link').first().click()
+  await expect(page.locator('.save-button')).toHaveAttribute('aria-pressed', 'true')
+  await page.evaluate(() => {
+    window.scrollTo(0, 1250)
+  })
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(1250)
+  await page.locator('.shelf-trigger').click()
+  const item = page.locator('.shelf-row a')
+  await expect(item).toContainText('继续')
+  await page.keyboard.press('Escape')
+  await page.goto('./')
+  await page.locator('.shelf-trigger').click()
+  await item.click()
+  await expect(page).toHaveURL(new RegExp(article + '$'))
+  await expect
+    .poll(async () => Math.abs((await page.evaluate(() => window.scrollY)) - 1250))
+    .toBeLessThan(20)
+  await page.goto(article)
+  expect(await page.evaluate(() => window.scrollY)).toBe(0)
+  await page.locator('.shelf-trigger').click()
+  await page.locator('.shelf-row button').click()
+  await expect(item).toHaveCount(0)
+  await page.getByText('最近阅读').click()
+  await expect(item).toHaveCount(1)
+  await page.locator('.shelf-row button').click()
+  await expect(item).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await expect(page.locator('.save-button')).toHaveAttribute('aria-pressed', 'false')
+})
+
+test('桌面目录高亮，字号修改保持段落定位并能持久化', async ({ page }) => {
+  await page.goto(article)
+  const nav = page.locator('.desktop-contents')
+  const link = nav.getByRole('link', { name: '让动效说明变化' })
+  await link.click()
+  await expect(link).toHaveAttribute('aria-current', 'location')
+  const heading = page.getByRole('heading', { name: /让动效说明变化/ })
+  const top = await heading.evaluate((el) => el.getBoundingClientRect().top)
+  expect(top).toBeGreaterThanOrEqual(80)
+  expect(top).toBeLessThan(155)
+  await page.getByRole('button', { name: '调整字号' }).click()
+  await page.getByRole('button', { name: '大号' }).click()
+  await expect(page.locator('html')).toHaveAttribute('data-size', 'large')
+  expect(
+    Math.abs((await heading.evaluate((el) => el.getBoundingClientRect().top)) - top),
+  ).toBeLessThan(6)
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('data-size', 'large')
+  await expect(page.locator('.prose [data-footnotes] h2')).toHaveText('脚注')
+  await expect(page.locator('.prose .copy-code')).toHaveCount(2)
+  await expect(page.locator('.comments')).toHaveCount(1)
+  await expect(page.locator('script[src*="giscus.app"]')).toHaveCount(0)
+  await page.goto('posts/small-notes/')
+  await expect(page.locator('.comments')).toHaveCount(0)
+})
+
+test('手机目录、代码横向滚动和相邻文章链接', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 760 })
+  await page.goto(article)
+  await page.getByRole('button', { name: '文章目录', exact: true }).click()
+  await page.getByRole('dialog').getByRole('link', { name: '给阅读留一条退路' }).click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  const heading = page.locator('h2').filter({ hasText: '给阅读留一条退路' }).first()
+  await expect(heading).toBeInViewport()
+  const box = await heading.boundingBox()
+  expect(box?.y).toBeGreaterThanOrEqual(65)
+  const code = page.locator('pre').last()
+  expect(await code.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true)
+  await page.locator('.more-posts a').first().click()
+  await expect(page).toHaveURL(/branching-memory\/$/)
+})
+
+test('代码、文章地址和章节地址复制正确', async ({ page, context, browserName }) => {
+  test.skip(browserName !== 'chromium', '剪贴板权限仅在 Chromium 项目中授予')
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.goto(article)
+  await page.locator('.copy-code').first().click()
+  const clipboard = () => page.evaluate(() => navigator.clipboard.readText())
+  await expect.poll(clipboard).toContain('object-fit: cover')
+  await page.getByRole('button', { name: '复制文章链接' }).click()
+  await expect.poll(clipboard).toBe(absolute(article))
+  await page.locator('.heading-copy').first().focus()
+  await page.keyboard.press('Enter')
+  await expect.poll(clipboard).toBe(absolute(article) + '#' + encodeURIComponent('先留好位置'))
+})
+
+test('脚本不可用时正文、代码、订阅与导航仍可访问', async ({ browser }) => {
+  const page = await browser.newPage({
+    javaScriptEnabled: false,
+    viewport: { width: 360, height: 720 },
+  })
+  await page.goto('http://127.0.0.1:4462' + new URL(absolute(article)).pathname)
+  await expect(page.locator('.prose')).toContainText('按钮放在哪里')
+  await expect(page.locator('pre').first()).toBeVisible()
+  await expect(page.locator('.desktop-nav')).toBeVisible()
+  await expect(page.locator('.reader-tools')).toBeHidden()
+  await expect(page.locator('main summary')).toHaveText('文章目录')
+  await expect(page.locator('.footer a[title="RSS 订阅"]')).toHaveAttribute(
+    'href',
+    new URL(absolute('rss.xml')).pathname,
+  )
+  await page.close()
+})
