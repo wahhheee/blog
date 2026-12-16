@@ -17,6 +17,8 @@ function setupComments(root: HTMLElement) {
   const frame = () => root.querySelector<HTMLIFrameElement>('iframe.giscus-frame')
   let timeout: number | undefined
   let mounted = false
+  let loaded = false
+  let received = false
 
   const fail = () => {
     window.clearTimeout(timeout)
@@ -25,6 +27,8 @@ function setupComments(root: HTMLElement) {
     retry.hidden = false
   }
   const ready = () => {
+    received = true
+    if (!loaded) return
     window.clearTimeout(timeout)
     root.dataset.ready = 'true'
   }
@@ -98,6 +102,8 @@ function setupComments(root: HTMLElement) {
       }
       iframe.title = 'GitHub 评论'
       iframe.addEventListener('load', () => {
+        loaded = true
+        if (received) ready()
         if (theme() !== script.dataset.theme) updateTheme()
       })
     })
