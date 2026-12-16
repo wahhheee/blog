@@ -25,6 +25,8 @@
 }
 
 .project-icon {
+  color: var(--body);
+  background: var(--wash);
   width: 2.4rem;
   height: 2.4rem;
   border-radius: 12px;
@@ -61,7 +63,7 @@
 }
 
 .project-card p {
-  text-wrap: pretty;
+  text-wrap: balance;
   margin-top: 1rem;
   color: var(--muted);
   font-size: 0.91rem;

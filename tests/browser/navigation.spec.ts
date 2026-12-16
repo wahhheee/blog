@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { absolute, pathTo } from '../../src/lib/paths.ts'
-import { site } from '../../src/site.ts'
+import { featuredProjects, projects, site } from '../../src/site.ts'
 
 const production = `http://127.0.0.1:4461${pathTo()}`
 const article = 'posts/quiet-interactions/'
@@ -15,16 +15,20 @@ test('正式首页首屏没有评论、搜索或第三方网络请求', async ({
   await expect(page.locator('[data-comments]')).toHaveCount(0)
   expect(requests.every((url) => url.startsWith(production))).toBe(true)
   expect(requests.some((url) => url.endsWith('.json'))).toBe(false)
-  await expect(page.locator('.project-card')).toHaveCount(2)
+  await expect(page.locator('.project-card')).toHaveCount(featuredProjects.length)
+  for (const [index, project] of featuredProjects.entries()) {
+    await expect(page.locator('.project-card').nth(index)).toHaveAttribute('href', project.url)
+  }
   await page.getByRole('button', { name: '我的书架' }).click()
   await expect(page.getByText(/还没有收藏/)).toBeVisible()
   await page.keyboard.press('Escape')
   await page.locator('.search-trigger').click()
-  await page.getByRole('searchbox').fill('AINT')
-  await expect(page.locator('[data-results] a').first()).toHaveAttribute(
-    'href',
-    site.github + '/aint',
-  )
+  await page.getByRole('searchbox').fill('文章归档')
+  await expect(
+    page.locator('[data-results] a').filter({ hasText: '按年份和标签浏览所有文章' }),
+  ).toHaveAttribute('href', pathTo('archive/'))
+  await page.goto(production + 'projects/')
+  await expect(page.locator('.project-details')).toHaveCount(projects.length)
 })
 
 test('搜索可连续打开、清空、用中文多词检索正文，再用回车跳转', async ({ page }) => {
@@ -67,7 +71,7 @@ test('搜索加载失败可以重试，清空后仍能用方向键选项', async
   await page.keyboard.press('ArrowDown')
   await expect(page.locator('[data-selected]')).toHaveAttribute('href', pathTo(article))
   await page.keyboard.press('ArrowUp')
-  await expect(page.locator('[data-selected]')).toHaveAttribute('href', site.github + '/stash')
+  await expect(page.locator('[data-results] a').last()).toHaveAttribute('data-selected', '')
 })
 
 test('标签筛选支持直达链接、前进和回退', async ({ page }) => {

@@ -13,7 +13,18 @@ export const site = {
   },
 }
 
-export const projects = [
+export interface Project {
+  name: string
+  description: string
+  details: string
+  docs?: string
+  docsTitle?: string
+  url: string
+  icon: 'book' | 'layers' | 'code'
+  language: string
+}
+
+export const projects: readonly Project[] = [
   {
     name: 'AINT',
     description: '在本地和 AI 一起写互动小说。',
@@ -36,4 +47,7 @@ export const projects = [
     icon: 'layers',
     language: 'TypeScript',
   },
-] as const
+]
+
+// 首页只取排在最前的两项，完整列表由项目页展示。
+export const featuredProjects = projects.slice(0, 2)

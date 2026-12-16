@@ -5,7 +5,7 @@ import Rss from '@lucide/astro/icons/rss'
 import Page from '../layouts/Page.astro'
 import PageTitle from '../components/ui/PageTitle.astro'
 import GitHub from '../components/ui/GitHub.astro'
-import { site, projects } from '../site'
+import { site } from '../site'
 import { pathTo } from '../lib/paths'
 ---
 
@@ -18,9 +18,8 @@ import { pathTo } from '../lib/paths'
     <p>这里用来写写做软件时遇到的问题、尝试过的办法，还有代码之外的日常。</p>
     <h2>在做什么</h2>
     <p>
-      我在做两个跟记忆有关的开源工具。一个是
-      <a href={projects[0].url}>AINT</a>，让互动小说里的角色记得之前的约定。另一个是
-      <a href={projects[1].url}>stash</a>，让开发时讨论过的问题和决定能被找回来。
+      最近在琢磨软件应该记住什么。互动小说里的角色，怎样记得十个回合前的一句约定？隔了几周重新打开一段代码，怎样找回当时做决定的理由？
+      我把这些尝试做成了<a href={pathTo('projects/')}>开源工具</a>。
     </p>
     <h2>关于这里</h2>
     <p>

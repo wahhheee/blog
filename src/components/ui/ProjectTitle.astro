@@ -1,0 +1,26 @@
+---
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
+import BookOpen from '@lucide/astro/icons/book-open'
+import Layers from '@lucide/astro/icons/layers'
+import Code from '@lucide/astro/icons/code'
+import type { Project } from '../../site'
+
+interface Props {
+  project: Project
+  compact?: boolean
+}
+
+const { project, compact = false } = Astro.props
+const icons = { book: BookOpen, layers: Layers, code: Code }
+const Icon = icons[project.icon]
+const Title = compact ? 'h3' : 'h2'
+---
+
+<div class="project-title">
+  <span class:list={['project-icon', `project-${project.icon}`]}>
+    <Icon size={compact ? 21 : 22} />
+  </span>
+  <Title>{project.name}</Title>
+  <span class="project-language">{project.language}</span>
+  {compact && <ArrowUpRight size={18} class="outbound" />}
+</div>

@@ -18,12 +18,14 @@ export async function GET() {
       label: 'GitHub ↗',
       text: details,
     })),
-    ...[
-      ['文章归档', 'archive/', '按年份和标签浏览所有文章'],
-      ['项目', 'projects/', '开源项目和使用说明'],
-      ['留言', 'guestbook/', '在 GitHub Discussions 留言或提问'],
-      ['关于我', 'about/', site.name],
-    ].map(([title = '', path, description = '']) => ({
+    ...(
+      [
+        ['文章归档', 'archive/', '按年份和标签浏览所有文章'],
+        ['项目', 'projects/', '开源项目和使用说明'],
+        ['留言', 'guestbook/', '在 GitHub Discussions 留言或提问'],
+        ['关于我', 'about/', site.name],
+      ] as const
+    ).map(([title, path, description]) => ({
       title,
       href: pathTo(path),
       tags: [],

@@ -7,6 +7,7 @@ import ProjectList from '../components/home/ProjectList.astro'
 import EmptyPosts from '../components/ui/EmptyPosts.astro'
 import { getPosts } from '../lib/posts'
 import { pathTo } from '../lib/paths'
+import { featuredProjects } from '../site'
 import '../styles/home.css'
 import signature from '@fontsource/newsreader/files/newsreader-latin-500-italic.woff2?url'
 
@@ -29,9 +30,11 @@ const featured = posts.sort((a, b) => Number(b.data.pinned) - Number(a.data.pinn
       <PostList posts={featured} />
     </Section>
   )}
-  <Section title="开源项目" href={pathTo('projects/')} action="全部项目">
-    <ProjectList />
-  </Section>
+  {featuredProjects.length > 0 && (
+    <Section title="开源项目" href={pathTo('projects/')} action="全部项目">
+      <ProjectList />
+    </Section>
+  )}
   {featured.length === 0 && (
     <Section title="最新文章">
       <EmptyPosts />

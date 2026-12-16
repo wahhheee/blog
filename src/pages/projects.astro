@@ -2,27 +2,19 @@
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
 import Page from '../layouts/Page.astro'
 import PageTitle from '../components/ui/PageTitle.astro'
-import BookOpen from '@lucide/astro/icons/book-open'
-import Layers from '@lucide/astro/icons/layers'
+import ProjectTitle from '../components/ui/ProjectTitle.astro'
 import GitHub from '../components/ui/GitHub.astro'
 import { projects, site } from '../site'
 import '../styles/projects.css'
-const icons = { book: BookOpen, layers: Layers }
 ---
 
 <Page title="项目" description="互动小说、开发工具和本地优先的开源项目。">
   <PageTitle title="项目" description="开源工具、使用说明和源代码。" />
-  {projects.map(({ name, url, docs, docsTitle, description, details, icon, language }) => {
-    const Icon = icons[icon]
+  {projects.map((project) => {
+    const { url, docs, docsTitle, description, details } = project
     return (
       <section class="project-details">
-        <div class="project-title">
-          <span class:list={['project-icon', `project-${icon}`]}>
-            <Icon size={22} />
-          </span>
-          <h2>{name}</h2>
-          <span class="project-language">{language}</span>
-        </div>
+        <ProjectTitle project={project} />
         <p>
           {description}
           {details}
@@ -33,10 +25,12 @@ const icons = { book: BookOpen, layers: Layers }
             源代码
             <ArrowUpRight class="outbound" size={14} />
           </a>
-          <a href={`${url}/blob/main/${docs}`} class="text-link">
-            {docsTitle}
-            <ArrowUpRight class="outbound" size={14} />
-          </a>
+          {docs && (
+            <a href={`${url}/blob/main/${docs}`} class="text-link">
+              {docsTitle ?? '使用文档'}
+              <ArrowUpRight class="outbound" size={14} />
+            </a>
+          )}
         </div>
       </section>
     )
