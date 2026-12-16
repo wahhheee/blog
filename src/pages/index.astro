@@ -1,0 +1,31 @@
+---
+import Page from '../layouts/Page.astro'
+import Intro from '../components/home/Intro.astro'
+import PostList from '../components/home/PostList.astro'
+import Section from '../components/home/Section.astro'
+import ProjectList from '../components/home/ProjectList.astro'
+import EmptyPosts from '../components/ui/EmptyPosts.astro'
+import { getPosts } from '../lib/posts'
+import { pathTo } from '../lib/paths'
+import '../styles/home.css'
+
+const posts = await getPosts()
+const featured = posts.sort((a, b) => Number(b.data.pinned) - Number(a.data.pinned)).slice(0, 6)
+---
+
+<Page>
+  <Intro />
+  {featured.length > 0 && (
+    <Section title="最新文章" href={pathTo('archive/')} action="全部文章">
+      <PostList posts={featured} />
+    </Section>
+  )}
+  <Section title="开源项目" href={pathTo('projects/')} action="全部项目">
+    <ProjectList />
+  </Section>
+  {featured.length === 0 && (
+    <Section title="最新文章">
+      <EmptyPosts />
+    </Section>
+  )}
+</Page>

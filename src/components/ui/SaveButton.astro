@@ -1,0 +1,19 @@
+---
+import Bookmark from '@lucide/astro/icons/bookmark'
+
+interface Props {
+  id: string
+}
+const { id } = Astro.props
+---
+
+<button
+  type="button"
+  class="icon-button save-button"
+  title="收藏文章"
+  aria-label="收藏文章"
+  aria-pressed="false"
+  data-save={id}
+>
+  <Bookmark size={18} />
+</button>

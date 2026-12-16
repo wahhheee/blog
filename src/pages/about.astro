@@ -1,0 +1,54 @@
+---
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
+import ArrowRight from '@lucide/astro/icons/arrow-right'
+import Rss from '@lucide/astro/icons/rss'
+import Page from '../layouts/Page.astro'
+import PageTitle from '../components/ui/PageTitle.astro'
+import GitHub from '../components/ui/GitHub.astro'
+import { site, projects } from '../site'
+import { pathTo } from '../lib/paths'
+---
+
+<Page title="关于" description={`关于 ${site.name}、开源项目和这个博客。`}>
+  <section class="narrow about">
+    <PageTitle title="关于我" />
+    <p>
+      你好，我是 <strong>{site.name}</strong>。
+    </p>
+    <p>这里用来写写做软件时遇到的问题、尝试过的办法，还有代码之外的日常。</p>
+    <h2>在做什么</h2>
+    <p>
+      我在做两个跟记忆有关的开源工具。一个是
+      <a href={projects[0].url}>AINT</a>，让互动小说里的角色记得之前的约定。另一个是
+      <a href={projects[1].url}>stash</a>，让开发时讨论过的问题和决定能被找回来。
+    </p>
+    <h2>关于这里</h2>
+    <p>
+      文章用 Markdown 写成，由 Astro 生成静态页面，托管在 GitHub Pages
+      上。搜索就在浏览器里完成，收藏和阅读位置也只保存在本机。
+    </p>
+    <p>
+      想聊聊文章或项目，可以去<a href={pathTo('guestbook/')}>留言</a>。留言和评论通过 GitHub
+      Discussions 公开显示。
+    </p>
+    <p>
+      英文字体选用 Geist 和 Newsreader，图标来自 Lucide 和 Simple Icons。
+      <a href={pathTo('credits.txt')}>查看授权说明</a>。
+    </p>
+    <div class="about-links">
+      <a class="text-link" href={site.github}>
+        <GitHub size={16} />
+        GitHub
+        <ArrowUpRight size={15} class="outbound" />
+      </a>
+      <a class="text-link" href={pathTo('rss.xml')} data-open="subscribe">
+        <Rss size={16} />
+        RSS 订阅
+      </a>
+      <a class="text-link" href={pathTo('archive/')}>
+        文章归档
+        <ArrowRight size={15} />
+      </a>
+    </div>
+  </section>
+</Page>

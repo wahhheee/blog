@@ -1,0 +1,405 @@
+.prose {
+  --text-size: 1.1rem;
+  --code-bg: #f6f5f2;
+
+  color: var(--body);
+  font-size: var(--text-size);
+  line-height: 1.98;
+  line-break: strict;
+  text-wrap: pretty;
+}
+
+:root[data-size='small'] .prose {
+  --text-size: 1rem;
+}
+
+:root[data-size='large'] .prose {
+  --text-size: 1.28rem;
+}
+
+:root[data-theme='dark'] .prose {
+  --code-bg: #222528;
+}
+
+.prose > * + * {
+  margin-top: 1.3em;
+}
+
+.prose :is(h2, h3, h4, h5, h6) {
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  line-height: 1.55;
+  margin-block: 2.1em 0.7em;
+  position: relative;
+  font-weight: 640;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose h2 {
+  font-size: 1.45em;
+}
+
+.prose h3 {
+  font-size: 1.19em;
+}
+
+.prose :is(h4, h5, h6) {
+  font-size: 1.05em;
+}
+
+.prose :where(h2, h3, h4, h5, h6) + * {
+  margin-top: 0;
+}
+
+.prose :is(strong, b) {
+  font-weight: 640;
+  color: var(--ink);
+}
+
+.prose a {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 42%, transparent);
+  text-underline-offset: 0.24em;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color var(--fast) ease;
+}
+
+.prose :is(ol, ul) {
+  list-style: revert;
+  padding-left: 1.5em;
+}
+
+.prose li + li,
+.prose li > :is(ol, ul) {
+  margin-top: 0.36em;
+}
+
+.prose li::marker {
+  color: var(--muted);
+}
+
+.prose .contains-task-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.prose input[type='checkbox'] {
+  width: 0.86em;
+  height: 0.86em;
+  margin-right: 0.36em;
+  accent-color: var(--accent);
+}
+
+.prose blockquote {
+  border-left: 3px solid var(--signal);
+  padding: 0.1em 0 0.1em 1.15em;
+  color: var(--muted);
+}
+
+.prose :where(blockquote, li, details) > * + * {
+  margin-top: 0.75em;
+}
+
+.prose hr {
+  margin: 2.8em 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.prose code,
+.prose pre {
+  font-family: var(--mono);
+  text-wrap: wrap;
+  line-break: auto;
+}
+
+.prose :not(pre) > code {
+  background: var(--wash);
+  color: var(--ink);
+  font-size: 0.9em;
+  padding: 0.1em 0.32em;
+  border-radius: 0.32em;
+  box-decoration-break: clone;
+}
+
+.prose pre {
+  font-size: 0.86em;
+  line-height: 1.8;
+  overflow-x: auto;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem;
+  max-width: 100%;
+  scrollbar-width: thin;
+  tab-size: 2;
+  text-wrap: nowrap;
+}
+
+.prose pre code {
+  white-space: pre;
+  color: var(--ink);
+}
+
+.prose pre span {
+  color: var(--shiki-light);
+}
+
+:root[data-theme='dark'] .prose pre span {
+  color: var(--shiki-dark);
+}
+
+.code-block {
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+}
+
+.prose .code-block pre {
+  margin-top: 0;
+  border: 0;
+  border-radius: 0;
+  padding-top: 1rem;
+}
+
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  min-height: 2.7rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  padding-inline: 1.2rem 0.6rem;
+}
+
+.code-header > :where(span) {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.75rem;
+}
+
+.copy-code {
+  display: inline-flex;
+  min-height: 2.1rem;
+  min-width: 4.4rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 8px;
+}
+
+.copy-code svg:nth-child(2),
+.copy-code.copied svg:first-child {
+  display: none;
+}
+
+.copy-code.copied svg:nth-child(2) {
+  display: block;
+}
+
+.copy-code.copied {
+  color: var(--accent);
+}
+
+.heading-copy {
+  display: inline-grid;
+  vertical-align: middle;
+  place-content: center;
+  width: 2rem;
+  height: 2rem;
+  color: var(--muted);
+  border-radius: 0.6rem;
+  transition:
+    color var(--fast) ease,
+    opacity var(--fast) ease;
+}
+
+.prose table {
+  display: block;
+  border-collapse: collapse;
+  overflow-x: auto;
+  font-size: 0.94em;
+  scrollbar-width: thin;
+}
+
+.prose :is(th, td) {
+  border: 1px solid var(--line);
+  padding: 0.65em 0.9em;
+  min-width: 6.5em;
+  overflow-wrap: normal;
+}
+
+.prose th {
+  font-weight: 610;
+  background: var(--wash);
+  color: var(--ink);
+  text-align: start;
+}
+
+.prose details {
+  border: 1px solid var(--line);
+  padding: 0.7em 1em;
+  border-radius: 13px;
+}
+
+.prose details summary {
+  font-weight: 570;
+  color: var(--ink);
+}
+
+.prose img {
+  margin-inline: auto;
+  border-radius: 14px;
+}
+
+.prose figcaption {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.84em;
+  margin-top: 0.5em;
+}
+
+.prose .footnotes {
+  margin-block: 2.5em;
+  padding-block: 1em;
+  border-top: 1px solid var(--line);
+  font-size: 0.9em;
+  color: var(--muted);
+}
+
+.prose sup {
+  line-height: 0;
+}
+
+.prose sup a {
+  text-decoration: none;
+  padding-inline: 0.12em;
+}
+
+.zoom-trigger {
+  display: block;
+  margin-inline: auto;
+  cursor: zoom-in;
+  max-width: 100%;
+  border-radius: 14px;
+}
+
+.dialog:has(.viewer-frame) {
+  width: min(94vw, 95rem);
+  max-width: none;
+  margin: auto;
+  max-height: 94dvh;
+  background: var(--canvas);
+}
+
+.viewer-frame {
+  overflow: auto;
+  max-height: 72dvh;
+  display: grid;
+}
+
+.viewer-image {
+  justify-self: center;
+  cursor: zoom-in;
+}
+
+.viewer-image img {
+  max-height: 72dvh;
+  width: auto;
+  object-fit: contain;
+}
+
+.viewer-image.zoomed {
+  justify-self: start;
+  cursor: zoom-out;
+}
+
+.viewer-image.zoomed img {
+  max-height: none;
+  max-width: none;
+  width: max(130vw, 75rem);
+}
+
+[data-caption] {
+  color: var(--muted);
+  font-size: 0.86rem;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+@media (hover: hover) {
+  .prose a:hover {
+    text-decoration-color: currentcolor;
+  }
+
+  .copy-code:hover,
+  .heading-copy:hover {
+    background-color: var(--active);
+  }
+}
+
+@media (width > 54rem) and (hover: hover) {
+  .heading-copy {
+    position: absolute;
+    right: 100%;
+    top: 0.12em;
+    margin-right: 0.1rem;
+    opacity: 0;
+  }
+
+  .heading-copy:focus-visible,
+  .prose :is(h2, h3):hover .heading-copy {
+    opacity: 1;
+  }
+}
+
+@media (width <= 680px) {
+  .prose {
+    --text-size: 1.04rem;
+  }
+
+  :root[data-size='small'] .prose {
+    --text-size: 0.96rem;
+  }
+
+  :root[data-size='large'] .prose {
+    --text-size: 1.17rem;
+  }
+
+  .prose h2 {
+    font-size: 1.32em;
+  }
+
+  .prose pre {
+    padding-inline: 1rem;
+  }
+}
+
+@media print {
+  .code-header,
+  .heading-copy {
+    display: none;
+  }
+
+  .prose {
+    font-size: 11pt;
+  }
+
+  .prose pre code {
+    white-space: pre-wrap;
+  }
+
+  .prose :is(h2, h3) {
+    break-after: avoid-page;
+  }
+
+  .prose :is(pre, blockquote, table, img) {
+    break-inside: avoid-page;
+  }
+}

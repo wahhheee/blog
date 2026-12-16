@@ -1,0 +1,53 @@
+---
+import Clock from '@lucide/astro/icons/clock-3'
+import Pin from '@lucide/astro/icons/pin'
+import { summarize, type Post } from '../../lib/posts'
+import { isPublished } from '../../lib/content'
+import { tagPath } from '../../lib/paths'
+import SaveButton from '../ui/SaveButton.astro'
+
+interface Props {
+  posts: Post[]
+}
+const { posts } = Astro.props
+---
+
+<ul class="post-list">
+  {posts.map((post) => {
+    const { id, href, title, tags, description, date, minutes } = summarize(post)
+    return (
+      <li class="post-row">
+        <article>
+          <div class="post-date">
+            <time datetime={date}>{date.replaceAll('-', '.')}</time>
+            {post.data.pinned && (
+              <span class="pin">
+                <Pin size={13} />
+                置顶
+              </span>
+            )}
+            {!isPublished(post.data) && <span class="pin">预览</span>}
+          </div>
+          <div class="post-info">
+            <h3>
+              <a href={href} class="post-link">
+                {title}
+              </a>
+            </h3>
+            {description && <p>{description}</p>}
+            <div class="post-meta">
+              <span>
+                <Clock size={13} />
+                {minutes} 分钟
+              </span>
+              {tags.slice(0, 3).map((tag) => (
+                <a href={tagPath(tag)}>#{tag}</a>
+              ))}
+            </div>
+          </div>
+          <SaveButton id={id} />
+        </article>
+      </li>
+    )
+  })}
+</ul>

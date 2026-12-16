@@ -1,0 +1,100 @@
+---
+import type { MarkdownHeading } from 'astro'
+import List from '@lucide/astro/icons/list'
+import Link from '@lucide/astro/icons/link'
+import MessageCircle from '@lucide/astro/icons/message-circle'
+import ArrowUp from '@lucide/astro/icons/arrow-up'
+import Check from '@lucide/astro/icons/check'
+import Dialog from '../ui/Dialog.astro'
+import SaveButton from '../ui/SaveButton.astro'
+import Contents from './Contents.astro'
+import { absolute } from '../../lib/paths'
+
+interface Props {
+  headings: MarkdownHeading[]
+  id: string
+  comments: boolean
+}
+const { headings, id, comments } = Astro.props
+const sizes = [
+  { key: 'small', name: '小号' },
+  { key: 'normal', name: '标准' },
+  { key: 'large', name: '大号' },
+]
+---
+
+<aside class="reader-sidebar" aria-label="阅读工具和目录">
+  <div class="reader-dock">
+    <div class="reader-tools">
+      {headings.length > 0 && (
+        <button
+          class="icon-button mobile-contents"
+          type="button"
+          data-open="toc"
+          aria-haspopup="dialog"
+          aria-label="文章目录"
+        >
+          <List size={19} />
+        </button>
+      )}
+      <div data-dropdown>
+        <button
+          class="icon-button font-trigger"
+          type="button"
+          data-popover
+          aria-controls="font-options"
+          aria-expanded="false"
+          aria-label="调整字号"
+          title="调整字号"
+        >
+          Aa
+        </button>
+        <div id="font-options" class="popover" hidden role="group" aria-label="正文字号">
+          {sizes.map(({ key, name }) => (
+            <button type="button" data-font-size={key} aria-pressed="false">
+              <span>{name}</span>
+              <Check size={15} class="selected" />
+            </button>
+          ))}
+        </div>
+      </div>
+      <SaveButton id={id} />
+      <button
+        type="button"
+        class="icon-button"
+        aria-label="复制文章链接"
+        data-copy={absolute(`posts/${id}/`)}
+        title="复制文章链接"
+      >
+        <Link size={18} />
+      </button>
+      {comments && (
+        <a class="icon-button" href="#comments" aria-label="跳到评论" title="跳到评论">
+          <MessageCircle size={18} />
+        </a>
+      )}
+      <a href="#top" class="icon-button top-link" aria-label="回到开头" title="回到开头">
+        <ArrowUp size={18} />
+      </a>
+    </div>
+    {headings.length > 0 && (
+      <div class="desktop-contents">
+        <h2>文章目录</h2>
+        <Contents headings={headings} />
+      </div>
+    )}
+  </div>
+</aside>
+{headings.length > 0 && (
+  <Dialog id="toc" title="文章目录" compact>
+    <Contents headings={headings} />
+  </Dialog>
+)}
+<Dialog id="viewer" title="查看图片">
+  <div class="viewer-frame">
+    <button type="button" class="viewer-image" aria-label="切换图片缩放">
+      <span data-zoom-image></span>
+    </button>
+  </div>
+  <p data-caption></p>
+</Dialog>

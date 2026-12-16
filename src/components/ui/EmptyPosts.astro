@@ -1,0 +1,12 @@
+---
+import Rss from '@lucide/astro/icons/rss'
+import { pathTo } from '../../lib/paths'
+---
+
+<div class="empty-posts">
+  <p>第一篇文章还在路上。</p>
+  <a href={pathTo('rss.xml')} data-open="subscribe" class="text-link">
+    <Rss size={16} />
+    订阅更新
+  </a>
+</div>

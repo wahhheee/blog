@@ -1,0 +1,5 @@
+minimumReleaseAge: 720
+saveExact: true
+strictPeerDependencies: true
+allowBuilds:
+  sharp: true

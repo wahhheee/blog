@@ -1,0 +1,12 @@
+---
+import Page from '../layouts/Page.astro'
+import PageTitle from '../components/ui/PageTitle.astro'
+import Comments from '../components/reader/Comments.astro'
+---
+
+<Page title="留言" description="给 wahhheee 留言，聊聊文章、项目或最近有趣的发现。">
+  <div class="narrow">
+    <PageTitle title="留言" description="路过打个招呼，或聊聊最近有趣的发现。" />
+    <Comments thread="guestbook" guestbook />
+  </div>
+</Page>

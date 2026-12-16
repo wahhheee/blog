@@ -1,0 +1,111 @@
+---
+import { site } from '../site'
+import { absolute, pathTo } from '../lib/paths'
+import Header from '../components/shell/Header.astro'
+import Footer from '../components/shell/Footer.astro'
+import Overlays from '../components/shell/Overlays.astro'
+import geist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url'
+import '../styles/base.css'
+import '../styles/shell.css'
+import '../styles/overlays.css'
+import '../styles/motion.css'
+
+interface Props {
+  title?: string
+  description?: string
+  article?: { date: string; updated?: string | undefined; tags: string[] }
+  noindex?: boolean
+}
+const { title, description = site.description, article, noindex = false } = Astro.props
+const canonical = new URL(Astro.url.pathname, site.origin).href
+const pageTitle = title ? `${title} · ${site.name}` : site.name
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': article ? 'BlogPosting' : title ? 'WebPage' : 'Blog',
+  url: canonical,
+  name: pageTitle,
+  description,
+  inLanguage: site.lang,
+  author: { '@type': 'Person', name: site.name, url: site.github },
+  ...(article && {
+    headline: title,
+    datePublished: article.date,
+    dateModified: article.updated ?? article.date,
+    keywords: article.tags,
+  }),
+}
+---
+
+<!doctype html>
+<html lang={site.lang} id="top" data-mode={import.meta.env.MODE}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fcfbf9" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    {(noindex || import.meta.env.MODE !== 'production') && (
+      <meta name="robots" content="noindex,nofollow" />
+    )}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href={pathTo('favicon.svg')} type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href={absolute('rss.xml')} />
+    <link rel="sitemap" href={absolute('sitemap-index.xml')} />
+    <link rel="preload" as="font" type="font/woff2" href={geist} crossorigin="anonymous" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content={site.name} />
+    <meta name="twitter:card" content="summary" />
+    {article && <meta property="article:published_time" content={article.date} />}
+    {article?.updated && <meta property="article:modified_time" content={article.updated} />}
+    {article?.tags.map((tag) => (
+      <meta property="article:tag" content={tag} />
+    ))}
+    {!noindex && (
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')}
+      />
+    )}
+    <script is:inline>
+      ;(() => {
+        const root = document.documentElement
+        root.classList.add('js')
+        let theme = 'auto'
+        try {
+          theme = localStorage.getItem('blog:theme') || theme
+          const size = localStorage.getItem('blog:size')
+          if (['small', 'large'].includes(size)) root.dataset.size = size
+        } catch {
+          // 浏览器禁止存储时，保持系统默认值。
+        }
+        const dark =
+          theme === 'dark' ||
+          (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        root.dataset.theme = dark ? 'dark' : 'light'
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#191a1c' : '#fcfbf9'
+      })()
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <Header>
+      <slot name="progress" />
+    </Header>
+    <main class="wrap main" id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <Overlays />
+    <script>
+      import '../client/shell'
+    </script>
+  </body>
+</html>

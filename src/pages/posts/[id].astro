@@ -1,0 +1,104 @@
+---
+import { render } from 'astro:content'
+import ArrowLeft from '@lucide/astro/icons/arrow-left'
+import Clock from '@lucide/astro/icons/clock-3'
+import Link from '@lucide/astro/icons/link'
+import Copy from '@lucide/astro/icons/copy'
+import Check from '@lucide/astro/icons/check'
+import Page from '../../layouts/Page.astro'
+import Comments from '../../components/reader/Comments.astro'
+import Contents from '../../components/reader/Contents.astro'
+import MorePosts from '../../components/reader/MorePosts.astro'
+import Tools from '../../components/reader/Tools.astro'
+import { getPosts, summarize, type Post } from '../../lib/posts'
+import { dateLabel, isPublished } from '../../lib/content'
+import { pathTo, tagPath } from '../../lib/paths'
+import '../../styles/reader.css'
+import '../../styles/prose.css'
+
+export async function getStaticPaths() {
+  const posts = await getPosts()
+  return posts.map((post, index) => ({
+    params: { id: post.id },
+    props: { post, earlier: posts[index + 1], later: posts[index - 1] },
+  }))
+}
+interface Props {
+  post: Post
+  earlier?: Post
+  later?: Post
+}
+const { post, earlier, later } = Astro.props
+const { title, date, updated, tags, comments, discussion } = post.data
+const { description, characters, minutes } = summarize(post)
+const { Content, headings } = await render(post)
+const contents = headings.filter(({ depth }) => depth === 2 || depth === 3)
+const preview = !isPublished(post.data)
+---
+
+<Page title={title} description={description} article={{ date, updated, tags }} noindex={preview}>
+  <div slot="progress" class="reading-progress" aria-hidden="true">
+    <span data-progress></span>
+  </div>
+  <div class="narrow reader-layout" data-post={post.id}>
+    <Tools headings={contents} id={post.id} comments={comments} />
+    <article class="reader-article">
+      <header class="article-heading">
+        <a class="more-link" href={pathTo('archive/')}>
+          <ArrowLeft size={15} />
+          全部文章
+        </a>
+        <h1>{title}</h1>
+        <div class="article-meta">
+          {preview && <span class="draft">未发布</span>}
+          <time datetime={date}>{dateLabel(date)}</time>
+          <span>{characters.toLocaleString('zh-CN')} 字</span>
+          <span>
+            <Clock size={14} />
+            {minutes} 分钟
+          </span>
+        </div>
+        {tags.length > 0 && (
+          <div class="article-tags">
+            {tags.map((tag) => (
+              <a href={tagPath(tag)}>#{tag}</a>
+            ))}
+          </div>
+        )}
+      </header>
+      {contents.length > 0 && (
+        <noscript>
+          <details>
+            <summary>文章目录</summary>
+            <Contents headings={contents} />
+          </details>
+        </noscript>
+      )}
+      <div class="prose" data-prose>
+        <Content />
+      </div>
+      {updated && (
+        <p class="updated-at">
+          最近更新于 <time datetime={updated}>{dateLabel(updated)}</time>
+        </p>
+      )}
+    </article>
+    <MorePosts earlier={earlier} later={later} />
+    {comments && <Comments thread={`post/${discussion ?? post.id}`} preview={preview} />}
+  </div>
+  <template data-heading-copy>
+    <button type="button" class="heading-copy" aria-label="复制本节链接" title="复制本节链接">
+      <Link size={16} />
+    </button>
+  </template>
+  <template data-code-copy>
+    <button type="button" class="copy-code" aria-label="复制代码">
+      <Copy size={15} />
+      <Check size={15} />
+      <span>复制</span>
+    </button>
+  </template>
+  <script>
+    import '../../client/reader'
+  </script>
+</Page>

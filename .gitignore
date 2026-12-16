@@ -1,0 +1,14 @@
+node_modules/
+.astro/
+dist/
+coverage/
+playwright-report/
+test-results/
+.cache/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.log
+*.tsbuildinfo

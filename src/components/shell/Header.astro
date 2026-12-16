@@ -1,0 +1,127 @@
+---
+import Search from '@lucide/astro/icons/search'
+import Bookmark from '@lucide/astro/icons/bookmark'
+import Sun from '@lucide/astro/icons/sun'
+import Moon from '@lucide/astro/icons/moon'
+import Monitor from '@lucide/astro/icons/monitor'
+import Check from '@lucide/astro/icons/check'
+import Menu from '@lucide/astro/icons/menu'
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
+import Rss from '@lucide/astro/icons/rss'
+import { pathTo } from '../../lib/paths'
+import { site } from '../../site'
+import Wordmark from '../ui/Wordmark.astro'
+import Dialog from '../ui/Dialog.astro'
+import GitHub from '../ui/GitHub.astro'
+
+const page = Astro.url.pathname
+const links = [
+  { label: '首页', path: '' },
+  { label: '归档', path: 'archive/' },
+  { label: '项目', path: 'projects/' },
+  { label: '留言', path: 'guestbook/' },
+  { label: '关于', path: 'about/' },
+].map(({ label, path }) => ({
+  label,
+  href: pathTo(path),
+  current: page === pathTo(path) ? ('page' as const) : undefined,
+}))
+const themes = [
+  { value: 'light', label: '浅色', Icon: Sun },
+  { value: 'dark', label: '深色', Icon: Moon },
+  { value: 'auto', label: '跟随系统', Icon: Monitor },
+]
+---
+
+<a class="skip" href="#main">
+  跳到正文
+</a>
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href={pathTo()} aria-label={`${site.name} 首页`}>
+      <Wordmark />
+    </a>
+    <nav class="desktop-nav" aria-label="主导航">
+      {links.map(({ href, label, current }) => (
+        <a href={href} aria-current={current}>
+          {label}
+        </a>
+      ))}
+    </nav>
+    <div class="header-tools">
+      <button
+        class="search-trigger"
+        type="button"
+        data-open="search"
+        aria-haspopup="dialog"
+        aria-keyshortcuts="Control+k Meta+k"
+      >
+        <Search size={17} />
+        <span class="search-label">搜索</span>
+        <kbd data-key>Ctrl K</kbd>
+      </button>
+      <button
+        type="button"
+        class="icon-button shelf-trigger"
+        data-open="shelf"
+        aria-haspopup="dialog"
+        aria-label="我的书架"
+        title="我的书架"
+      >
+        <Bookmark size={19} />
+      </button>
+      <div data-dropdown>
+        <button
+          class="icon-button theme-trigger"
+          type="button"
+          aria-label="选择主题"
+          title="选择主题"
+          aria-expanded="false"
+          aria-controls="theme-options"
+          data-popover
+        >
+          <Sun size={20} class="theme-sun" />
+          <Moon size={19} class="theme-moon" />
+        </button>
+        <div class="popover" id="theme-options" role="group" aria-label="外观" hidden>
+          {themes.map(({ value, label, Icon }) => (
+            <button type="button" data-theme-choice={value} aria-pressed="false">
+              <Icon size={16} />
+              {label}
+              <Check size={15} class="selected" />
+            </button>
+          ))}
+        </div>
+      </div>
+      <button
+        type="button"
+        class="icon-button menu-trigger"
+        data-open="navigation"
+        aria-haspopup="dialog"
+        aria-label="导航菜单"
+      >
+        <Menu size={21} />
+      </button>
+    </div>
+  </div>
+  <slot />
+</header>
+<Dialog id="navigation" title="导航" compact>
+  <nav class="mobile-links" aria-label="移动导航">
+    {links.map(({ href, label, current }) => (
+      <a href={href} aria-current={current}>
+        {label}
+        <span aria-hidden="true"></span>
+      </a>
+    ))}
+    <a href={site.github}>
+      <GitHub />
+      GitHub
+      <ArrowUpRight size={16} />
+    </a>
+    <a href={pathTo('rss.xml')} data-open="subscribe">
+      <Rss size={17} />
+      RSS 订阅
+    </a>
+  </nav>
+</Dialog>

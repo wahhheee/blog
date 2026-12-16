@@ -1,0 +1,69 @@
+---
+import Page from '../layouts/Page.astro'
+import PageTitle from '../components/ui/PageTitle.astro'
+import EmptyPosts from '../components/ui/EmptyPosts.astro'
+import SaveButton from '../components/ui/SaveButton.astro'
+import { getPosts, type Post } from '../lib/posts'
+import { postPath, tagPath, pathTo } from '../lib/paths'
+import { isPublished } from '../lib/content'
+import '../styles/archive.css'
+
+const posts = await getPosts()
+const years = new Map<string, Post[]>()
+const tags = new Map<string, number>()
+for (const post of posts) {
+  const year = post.data.date.slice(0, 4)
+  if (!years.has(year)) years.set(year, [])
+  years.get(year)?.push(post)
+  for (const tag of post.data.tags) tags.set(tag, (tags.get(tag) ?? 0) + 1)
+}
+const filters = [...tags.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-CN'))
+---
+
+<Page title="归档" description="按时间和标签浏览全部文章。">
+  <PageTitle
+    title="归档"
+    description={
+      posts.length ? `共 ${posts.length} 篇文章，${tags.size} 个标签` : '按时间和标签浏览文章。'
+    }
+  />
+  {!posts.length && <EmptyPosts />}
+  {filters.length > 0 && (
+    <nav class="filters" aria-label="按标签筛选">
+      <a data-tag="" href={pathTo('archive/')} aria-current="true">
+        全部<span>{posts.length}</span>
+      </a>
+      {filters.map(([tag, count]) => (
+        <a data-tag={tag} href={tagPath(tag)}>
+          {tag}
+          <span>{count}</span>
+        </a>
+      ))}
+    </nav>
+  )}
+  <div class="archive" data-archive>
+    <p class="sr-only" role="status" data-count></p>
+    {[...years.entries()].map(([year, entries]) => (
+      <section data-year>
+        <h2>{year}</h2>
+        <ul>
+          {entries.map(({ data, id }) => (
+            <li data-tags={JSON.stringify(data.tags)}>
+              <a href={postPath(id)} class="archive-link">
+                <time datetime={data.date}>{data.date.slice(5).replace('-', '.')}</time>
+                <span>
+                  {data.title}
+                  {!isPublished(data) && <small>预览</small>}
+                </span>
+              </a>
+              <SaveButton id={id} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+  <script>
+    import '../client/archive'
+  </script>
+</Page>

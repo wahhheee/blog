@@ -1,0 +1,134 @@
+.project-list {
+  display: grid;
+  gap: 1.1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.project-card {
+  display: block;
+  height: 100%;
+  padding: 1.4rem 1.5rem 1.45rem;
+  background: color-mix(in srgb, var(--surface) 64%, transparent);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition:
+    border-color var(--normal) ease,
+    box-shadow var(--normal) ease,
+    background-color var(--normal) ease,
+    transform 380ms var(--spring);
+}
+
+.project-title {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.project-icon {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 12px;
+  display: grid;
+  flex: none;
+  place-items: center;
+  transition: transform 360ms var(--spring);
+}
+
+.project-book {
+  background: var(--tint);
+  color: var(--accent);
+}
+
+.project-layers {
+  background: var(--cool-tint);
+  color: var(--cool);
+}
+
+.project-title h3 {
+  font-weight: 650;
+  font-size: 1.22rem;
+  letter-spacing: -0.035em;
+}
+
+.project-language {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.project-title .outbound {
+  color: var(--muted);
+  margin-left: auto;
+}
+
+.project-card p {
+  text-wrap: pretty;
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.91rem;
+  line-height: 1.8;
+}
+
+.project-details {
+  padding-block: 2rem;
+  border-block: 1px solid var(--line);
+}
+
+.project-details + .project-details {
+  border-top: none;
+}
+
+.project-details p {
+  max-width: 42rem;
+  margin-top: 1.1rem;
+  color: var(--body);
+  line-height: 1.95;
+}
+
+.project-links {
+  display: flex;
+  align-items: center;
+  margin-top: 0.8rem;
+  gap: 1.6rem;
+}
+
+.all-projects {
+  margin-top: 2.2rem;
+}
+
+@media (hover: hover) {
+  .project-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--strong-line);
+    background-color: var(--surface);
+    box-shadow:
+      0 12px 32px -16px #281e1426,
+      0 3px 6px -4px #281e1414;
+  }
+
+  .project-card:hover .project-icon {
+    transform: rotate(-5deg);
+  }
+}
+
+.project-card:active {
+  transform: scale(0.99);
+}
+
+@media (width <= 740px) {
+  .project-list {
+    grid-template-columns: 1fr;
+    gap: 0.82rem;
+  }
+
+  .project-card {
+    padding: 1.1rem 1.2rem;
+  }
+
+  .project-title {
+    gap: 0.65rem;
+  }
+
+  .project-card p {
+    margin-top: 0.7rem;
+  }
+}

@@ -1,0 +1,30 @@
+---
+import BookOpen from '@lucide/astro/icons/book-open'
+import Layers from '@lucide/astro/icons/layers'
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
+import { projects } from '../../site'
+import '../../styles/projects.css'
+
+const icons = { book: BookOpen, layers: Layers }
+---
+
+<ul class="project-list">
+  {projects.map(({ name, icon, description, language, url }) => {
+    const Icon = icons[icon]
+    return (
+      <li>
+        <a class="project-card" href={url}>
+          <div class="project-title">
+            <span class:list={['project-icon', `project-${icon}`]}>
+              <Icon size={21} />
+            </span>
+            <h3>{name}</h3>
+            <span class="project-language">{language}</span>
+            <ArrowUpRight size={18} class="outbound" />
+          </div>
+          <p>{description}</p>
+        </a>
+      </li>
+    )
+  })}
+</ul>

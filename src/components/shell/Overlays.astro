@@ -1,0 +1,82 @@
+---
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
+import Copy from '@lucide/astro/icons/copy'
+import Search from '@lucide/astro/icons/search'
+import Rss from '@lucide/astro/icons/rss'
+import X from '@lucide/astro/icons/x'
+import BookOpen from '@lucide/astro/icons/book-open'
+import Dialog from '../ui/Dialog.astro'
+import { absolute, pathTo } from '../../lib/paths'
+
+const feed = absolute('rss.xml')
+---
+
+<Dialog id="search" title="站内搜索">
+  <div class="search-bar">
+    <Search size={19} />
+    <input
+      type="search"
+      id="search-field"
+      aria-label="搜索文章、标签和项目"
+      placeholder="搜索文章、标签和项目…"
+      autocomplete="off"
+      maxlength="120"
+      spellcheck="false"
+      data-focus
+    />
+    <button type="button" class="icon-button" aria-label="清空搜索" data-clear hidden>
+      <X size={16} />
+    </button>
+  </div>
+  <p class="result-summary" data-search-status role="status"></p>
+  <div class="result-list" data-results></div>
+  <div class="keyboard-hints" aria-hidden="true">
+    <span>
+      <kbd>↑</kbd>
+      <kbd>↓</kbd> 选择
+    </span>
+    <span>
+      <kbd>Enter</kbd> 打开
+    </span>
+    <span>
+      <kbd>Esc</kbd> 关闭
+    </span>
+  </div>
+</Dialog>
+<Dialog id="shelf" title="我的书架">
+  <div class="shelf-tabs">
+    <button type="button" data-shelf="saved" aria-pressed="true">
+      已收藏
+    </button>
+    <button type="button" data-shelf="recent" aria-pressed="false">
+      最近阅读
+    </button>
+  </div>
+  <div class="result-list" data-shelf-list></div>
+  <div class="shelf-note">
+    <BookOpen size={15} />
+    收藏与进度仅保存在此浏览器
+  </div>
+</Dialog>
+<Dialog id="subscribe" title="RSS 订阅" compact>
+  <div class="subscribe-content">
+    <p>把订阅地址添加到你的 RSS 阅读器，就能收到新文章。</p>
+    <div class="feed-copy">
+      <Rss size={18} />
+      <input aria-label="RSS 订阅地址" value={feed} readonly data-focus />
+      <button
+        type="button"
+        class="icon-button"
+        aria-label="复制订阅地址"
+        title="复制订阅地址"
+        data-copy={feed}
+      >
+        <Copy size={17} />
+      </button>
+    </div>
+    <a class="text-link" href={pathTo('rss.xml')} data-astro-prefetch="false">
+      打开 RSS 源 <ArrowUpRight size={16} />
+    </a>
+  </div>
+</Dialog>
+<div role="status" class="toast" data-toast aria-atomic="true"></div>

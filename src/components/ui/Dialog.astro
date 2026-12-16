@@ -1,0 +1,26 @@
+---
+import X from '@lucide/astro/icons/x'
+
+interface Props {
+  id: string
+  title: string
+  compact?: boolean
+}
+const { id, title, compact = false } = Astro.props
+---
+
+<dialog
+  id={id}
+  aria-labelledby={`${id}-title`}
+  class:list={['dialog', { 'dialog-compact': compact }]}
+>
+  <div class="dialog-inner">
+    <header class="dialog-heading">
+      <h2 id={`${id}-title`}>{title}</h2>
+      <button data-close class="icon-button" aria-label="关闭" type="button">
+        <X size={19} />
+      </button>
+    </header>
+    <slot />
+  </div>
+</dialog>

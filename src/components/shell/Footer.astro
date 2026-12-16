@@ -1,0 +1,30 @@
+---
+import ArrowUp from '@lucide/astro/icons/arrow-up'
+import Rss from '@lucide/astro/icons/rss'
+import { site } from '../../site'
+import { pathTo } from '../../lib/paths'
+import GitHub from '../ui/GitHub.astro'
+---
+
+<footer class="wrap footer">
+  <span>
+    © {new Date().getFullYear()} {site.name}
+  </span>
+  <div>
+    <a class="icon-button" href={site.github} aria-label="GitHub 主页" title="GitHub">
+      <GitHub size={17} />
+    </a>
+    <a
+      class="icon-button"
+      href={pathTo('rss.xml')}
+      data-open="subscribe"
+      aria-label="RSS 订阅"
+      title="RSS 订阅"
+    >
+      <Rss size={17} />
+    </a>
+    <a class="icon-button" href="#top" aria-label="返回顶部" title="返回顶部">
+      <ArrowUp size={18} />
+    </a>
+  </div>
+</footer>

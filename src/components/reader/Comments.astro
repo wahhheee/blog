@@ -1,0 +1,50 @@
+---
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
+import MessageCircle from '@lucide/astro/icons/message-circle'
+import { site } from '../../site'
+import { demo } from '../../lib/source'
+import '../../styles/comments.css'
+
+interface Props {
+  thread: string
+  guestbook?: boolean
+  preview?: boolean
+}
+const { thread, guestbook = false, preview = false } = Astro.props
+const discussionUrl = `https://github.com/${site.comments.repo}/discussions`
+---
+
+<section class="comments" id="comments" aria-label={guestbook ? '留言区' : '评论区'}>
+  <div class="comment-heading">
+    {guestbook ? (
+      <span>使用 GitHub 账号公开留言</span>
+    ) : (
+      <h2>
+        <MessageCircle size={21} />
+        评论
+      </h2>
+    )}
+    <a class="more-link" href={discussionUrl} data-discussion-link>
+      GitHub 讨论区 <ArrowUpRight size={14} class="outbound" />
+    </a>
+  </div>
+  {demo || preview ? (
+    <p class="comment-preview">预览内容不连接正式评论区。</p>
+  ) : (
+    <div class="comment-body" data-comments data-thread={thread}>
+      <div class="comment-placeholder">
+        <p data-comment-status role="status">
+          正在加载评论…
+        </p>
+        <button class="text-link" data-retry type="button" hidden>
+          重新加载
+        </button>
+      </div>
+      <div class="giscus"></div>
+      <noscript>请启用 JavaScript 或前往 GitHub 讨论区。</noscript>
+    </div>
+  )}
+</section>
+<script>
+  import '../../client/comments'
+</script>

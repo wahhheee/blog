@@ -1,0 +1,125 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 3rem;
+}
+
+.filters a {
+  display: inline-flex;
+  width: fit-content;
+  padding: 0.42rem 0.95rem;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--wash);
+  color: var(--body);
+  font-size: 0.87rem;
+  border-radius: 2rem;
+  transition:
+    color var(--fast) ease,
+    background-color var(--fast) ease,
+    transform var(--fast) ease;
+}
+
+.filters a span {
+  font-size: 0.73rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.filters a[aria-current] {
+  color: var(--surface);
+  background: var(--ink);
+}
+
+.filters [aria-current] span {
+  color: inherit;
+}
+
+.filters a:active {
+  transform: scale(0.96);
+}
+
+.archive section {
+  display: grid;
+  align-items: start;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1rem;
+  margin-bottom: 3.25rem;
+}
+
+.archive h2 {
+  position: sticky;
+  top: calc(var(--header) + 1rem);
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  padding-top: 0.52rem;
+}
+
+.archive li,
+.archive-link {
+  display: flex;
+  align-items: center;
+}
+
+.archive li {
+  gap: 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.archive-link {
+  flex: 1;
+  gap: clamp(1.1rem, 4vw, 2.4rem);
+  padding: 1rem 0;
+  font-weight: 530;
+}
+
+.archive-link time {
+  flex: none;
+  font-size: 0.87rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-weight: 440;
+}
+
+.archive-link small {
+  color: var(--accent);
+  margin-left: 0.6rem;
+}
+
+.archive .save-button {
+  color: var(--muted);
+}
+
+@media (hover: hover) {
+  .filters a:not([aria-current]):hover {
+    background: var(--active);
+  }
+
+  .archive-link:hover {
+    color: var(--accent);
+  }
+}
+
+@media (width <= 680px) {
+  .archive section {
+    display: block;
+  }
+
+  .archive h2 {
+    position: static;
+    font-size: 1.5rem;
+    padding: 0;
+    margin-bottom: 0.4rem;
+  }
+
+  .archive-link {
+    font-size: 0.94rem;
+  }
+
+  .filters {
+    gap: 0.45rem;
+    margin-bottom: 2.25rem;
+  }
+}

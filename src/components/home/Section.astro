@@ -1,0 +1,23 @@
+---
+import ArrowRight from '@lucide/astro/icons/arrow-right'
+
+interface Props {
+  title: string
+  href?: string
+  action?: string
+}
+const { title, href, action } = Astro.props
+---
+
+<section class="home-section">
+  <div class="section-title">
+    <h2>{title}</h2>
+    {href && action && (
+      <a class="more-link" href={href}>
+        {action}
+        <ArrowRight size={15} />
+      </a>
+    )}
+  </div>
+  <slot />
+</section>

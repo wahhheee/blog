@@ -1,0 +1,35 @@
+---
+import ArrowLeft from '@lucide/astro/icons/arrow-left'
+import ArrowRight from '@lucide/astro/icons/arrow-right'
+import { postPath } from '../../lib/paths'
+import type { Post } from '../../lib/posts'
+
+interface Props {
+  earlier?: Post | undefined
+  later?: Post | undefined
+}
+const { earlier, later } = Astro.props
+---
+
+{(earlier || later) && (
+  <nav class="more-posts" aria-label="相邻文章">
+    {earlier && (
+      <a href={postPath(earlier.id)} rel="prev">
+        <span>
+          <ArrowLeft size={14} />
+          上一篇
+        </span>
+        {earlier.data.title}
+      </a>
+    )}
+    {later && (
+      <a href={postPath(later.id)} rel="next">
+        <span>
+          下一篇
+          <ArrowRight size={14} />
+        </span>
+        {later.data.title}
+      </a>
+    )}
+  </nav>
+)}

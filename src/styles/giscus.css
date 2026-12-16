@@ -1,0 +1,38 @@
+main {
+  --color-fg-default: light-dark(#20201f, #f1f0ed);
+  --color-fg-muted: light-dark(#676661, #acaeae);
+  --color-fg-subtle: var(--color-fg-muted);
+  --color-border-default: light-dark(#dfdcd6, #45474b);
+  --color-border-muted: light-dark(#e8e6e1, #333538);
+  --color-accent-fg: light-dark(#bc3a13, #ff946e);
+  --color-accent-emphasis: var(--color-accent-fg);
+  --color-accent-muted: light-dark(#efbcaa, #653725);
+  --color-accent-subtle: light-dark(#ffede4, #442d25);
+  --color-canvas-default: light-dark(#fff, #222326);
+  --color-canvas-overlay: var(--color-canvas-default);
+  --color-canvas-inset: light-dark(#fcfbf9, #191a1c);
+  --color-canvas-subtle: light-dark(#f2f0ec, #282a2e);
+  --color-btn-primary-bg: var(--color-fg-default);
+  --color-btn-primary-text: var(--color-canvas-default);
+  --color-btn-primary-border: transparent;
+  --color-btn-primary-hover-bg: light-dark(#424240, #dddcd9);
+  --color-btn-primary-hover-border: transparent;
+  --color-btn-primary-disabled-bg: light-dark(#ebe8e2, #34363a);
+  --color-btn-primary-disabled-text: var(--color-fg-muted);
+  --color-btn-primary-disabled-border: transparent;
+  --color-btn-bg: var(--color-canvas-subtle);
+  --color-btn-border: var(--color-border-default);
+  --color-btn-hover-bg: var(--color-canvas-inset);
+  --color-btn-hover-border: var(--color-border-default);
+
+  font-family: system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+main .gsc-comment-box,
+main .gsc-comment {
+  border-radius: 14px;
+}
+
+main .btn {
+  border-radius: 10px;
+}

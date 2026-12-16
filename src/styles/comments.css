@@ -1,0 +1,77 @@
+.comments {
+  min-width: 0;
+}
+
+.comment-heading,
+.comment-heading h2 {
+  display: flex;
+  align-items: center;
+}
+
+.comment-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1.05rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.15rem;
+}
+
+.comment-heading h2 {
+  gap: 0.65rem;
+  font-size: 1.2rem;
+}
+
+.comment-heading > span,
+.comment-preview {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.comment-body {
+  min-height: 20rem;
+  position: relative;
+}
+
+.comment-placeholder {
+  position: absolute;
+  inset: 0 0 auto;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 17rem;
+  background: var(--wash);
+  border-radius: var(--radius);
+  font-size: 0.92rem;
+}
+
+.comment-placeholder button {
+  color: var(--accent);
+}
+
+.giscus {
+  opacity: 0;
+  transition: opacity var(--normal) ease;
+}
+
+[data-ready] .giscus {
+  opacity: 1;
+}
+
+[data-ready] .comment-placeholder,
+:root:not(.js) .comment-placeholder {
+  display: none;
+}
+
+.comment-body:not([data-ready]) .giscus {
+  pointer-events: none;
+  visibility: hidden;
+}
+
+@media print {
+  .comments {
+    display: none;
+  }
+}

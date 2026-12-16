@@ -1,0 +1,114 @@
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.96);
+  }
+}
+
+@keyframes dot-hop {
+  30% {
+    transform: translateY(-9px);
+  }
+
+  62% {
+    transform: translateY(1px);
+  }
+
+  82% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes stamp {
+  0% {
+    transform: scale(1);
+  }
+
+  28% {
+    transform: scale(0.78);
+  }
+
+  68% {
+    transform: scale(1.16) rotate(-5deg);
+  }
+}
+
+@keyframes veil-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    transform: translateY(10px) scale(0.976);
+    opacity: 0;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .site-header {
+    view-transition-name: site-header;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 260ms;
+    animation-timing-function: var(--spring);
+  }
+
+  ::view-transition-old(root) {
+    animation: leave 135ms ease-in both;
+  }
+
+  ::view-transition-new(root) {
+    animation: arrive 265ms var(--ease) 70ms both;
+  }
+
+  ::view-transition-group(selected-page) {
+    animation-duration: 360ms;
+  }
+
+  :root[data-switching]::view-transition-old(root) {
+    animation: none;
+  }
+
+  :root[data-switching]::view-transition-new(root) {
+    animation: veil-in 320ms ease both;
+    mix-blend-mode: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* stylelint-disable declaration-no-important -- 用户的动效偏好优先于所有组件。 */
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    scroll-behavior: auto !important;
+    /* stylelint-enable declaration-no-important */
+  }
+}
