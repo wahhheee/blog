@@ -49,5 +49,7 @@ export const projects: readonly Project[] = [
   },
 ]
 
-// 首页只取排在最前的两项，完整列表由项目页展示。
-export const featuredProjects = projects.slice(0, 2)
+// 仅在构建首页时取前两项，避免浏览器脚本打包完整项目列表。
+export function featuredProjects() {
+  return projects.slice(0, 2)
+}

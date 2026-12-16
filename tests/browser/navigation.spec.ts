@@ -15,8 +15,9 @@ test('正式首页首屏没有评论、搜索或第三方网络请求', async ({
   await expect(page.locator('[data-comments]')).toHaveCount(0)
   expect(requests.every((url) => url.startsWith(production))).toBe(true)
   expect(requests.some((url) => url.endsWith('.json'))).toBe(false)
-  await expect(page.locator('.project-card')).toHaveCount(featuredProjects.length)
-  for (const [index, project] of featuredProjects.entries()) {
+  const featured = featuredProjects()
+  await expect(page.locator('.project-card')).toHaveCount(featured.length)
+  for (const [index, project] of featured.entries()) {
     await expect(page.locator('.project-card').nth(index)).toHaveAttribute('href', project.url)
   }
   await page.getByRole('button', { name: '我的书架' }).click()

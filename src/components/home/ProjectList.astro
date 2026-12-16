@@ -1,11 +1,16 @@
 ---
-import { featuredProjects } from '../../site'
+import type { Project } from '../../site'
 import ProjectTitle from '../ui/ProjectTitle.astro'
 import '../../styles/projects.css'
+
+interface Props {
+  projects: readonly Project[]
+}
+const { projects } = Astro.props
 ---
 
 <ul class="project-list">
-  {featuredProjects.map((project) => (
+  {projects.map((project) => (
     <li>
       <a class="project-card" href={project.url}>
         <ProjectTitle project={project} compact />
