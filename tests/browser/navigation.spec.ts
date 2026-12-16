@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { absolute, pathTo } from '../../src/lib/paths.ts'
-import { featuredProjects, projects, site } from '../../src/site.ts'
+import { about, aboutDescription, featuredProjects, projects, site } from '../../src/site.ts'
 
 const production = `http://127.0.0.1:4461${pathTo()}`
 const article = 'posts/quiet-interactions/'
@@ -18,7 +18,8 @@ test('正式首页首屏仅头像可访问外站，评论和搜索按需加载',
   )
   await page.goto(production)
   await expect(page.locator('html')).toHaveAttribute('data-mode', 'production')
-  await expect(page.getByRole('heading', { level: 1 })).toContainText(site.name)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(site.name)
+  await expect(page.locator('.intro p')).toHaveText(site.description)
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', absolute())
   await expect(page.locator('[data-comments]')).toHaveCount(0)
   const portrait = page.locator('.avatar img')
@@ -41,6 +42,18 @@ test('正式首页首屏仅头像可访问外站，评论和搜索按需加载',
   ).toHaveAttribute('href', pathTo('archive/'))
   await page.goto(production + 'projects/')
   await expect(page.locator('.project-details')).toHaveCount(projects.length)
+})
+
+test('关于页展示个人简介，近况按配置生成', async ({ page }) => {
+  await page.goto(production + 'about/')
+  await expect(page.locator('.about p strong')).toHaveText(site.name)
+  await expect(page.locator('.about > p').nth(1)).toHaveText(about.bio)
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    'content',
+    aboutDescription(),
+  )
+  const heading = page.getByRole('heading', { name: about.now.title, exact: true })
+  await expect(heading).toHaveCount(about.now.enabled ? 1 : 0)
 })
 
 test('头像加载失败时保留首字母和首页入口，导航不会移位', async ({ page }) => {

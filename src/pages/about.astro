@@ -5,22 +5,32 @@ import Rss from '@lucide/astro/icons/rss'
 import Page from '../layouts/Page.astro'
 import PageTitle from '../components/ui/PageTitle.astro'
 import GitHub from '../components/ui/GitHub.astro'
-import { site } from '../site'
+import { about, aboutDescription, site } from '../site'
 import { pathTo } from '../lib/paths'
+
+const { bio, now } = about
 ---
 
-<Page title="关于" description={`关于 ${site.name}、开源项目和这个博客。`}>
+<Page title="关于" description={aboutDescription()}>
   <section class="narrow about">
     <PageTitle title="关于我" />
     <p>
       你好，我是 <strong>{site.name}</strong>。
     </p>
-    <p>这里用来写写做软件时遇到的问题、尝试过的办法，还有代码之外的日常。</p>
-    <h2>在做什么</h2>
-    <p>
-      最近在琢磨软件应该记住什么。互动小说里的角色，怎样记得十个回合前的一句约定？隔了几周重新打开一段代码，怎样找回当时做决定的理由？
-      我把这些尝试做成了<a href={pathTo('projects/')}>开源工具</a>。
-    </p>
+    <p>{bio}</p>
+    {now.enabled && (
+      <>
+        <h2>{now.title}</h2>
+        <p>
+          {now.text}
+          {now.link && (
+            <>
+              <a href={pathTo(now.link.path)}>{now.link.label}</a>。
+            </>
+          )}
+        </p>
+      </>
+    )}
     <h2>关于这里</h2>
     <p>
       文章用 Markdown 写成，由 Astro 生成静态页面，托管在 GitHub Pages

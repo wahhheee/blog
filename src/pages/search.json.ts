@@ -1,6 +1,6 @@
 import { getPosts, summarize } from '../lib/posts'
 import { pathTo } from '../lib/paths'
-import { projects, site } from '../site'
+import { aboutDescription, projects } from '../site'
 import type { SearchItem } from '../lib/search'
 
 export async function GET() {
@@ -23,7 +23,7 @@ export async function GET() {
         ['文章归档', 'archive/', '按年份和标签浏览所有文章'],
         ['项目', 'projects/', '开源项目和使用说明'],
         ['留言', 'guestbook/', '在 GitHub Discussions 留言或提问'],
-        ['关于我', 'about/', site.name],
+        ['关于我', 'about/', aboutDescription()],
       ] as const
     ).map(([title, path, description]) => ({
       title,

@@ -1,6 +1,6 @@
 export const site = {
   name: 'wahhheee',
-  description: '写代码，做些小工具，也写写生活。',
+  description: '不定期写点东西，什么类型都有可能。',
   lang: 'zh-CN',
   origin: 'https://wahhheee.github.io',
   base: '/blog',
@@ -11,6 +11,29 @@ export const site = {
     category: 'Announcements',
     categoryId: 'DIC_kwDOWVUwlM4DNmUD',
   },
+}
+
+export const about: {
+  bio: string
+  now: {
+    enabled: boolean
+    title: string
+    text: string
+    link?: { label: string; path: string }
+  }
+} = {
+  bio: '计算机方向在读学生，仍在学习中...',
+  now: {
+    enabled: false,
+    title: '在做什么',
+    text: '最近在琢磨软件应该记住什么。互动小说里的角色，怎样记得十个回合前的一句约定？隔了几周重新打开一段代码，怎样找回当时做决定的理由？我把这些尝试做成了',
+    link: { label: '开源工具', path: 'projects/' },
+  },
+}
+
+// 仅在构建页面与搜索索引时拼接简介，避免把未展示的近况打包进浏览器脚本。
+export function aboutDescription() {
+  return `${site.name}，${about.bio}`
 }
 
 export interface Project {
