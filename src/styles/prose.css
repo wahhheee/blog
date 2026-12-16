@@ -1,24 +1,15 @@
 .prose {
-  --text-size: 1.1rem;
   --code-bg: #f6f5f2;
 
   color: var(--body);
-  font-size: var(--text-size);
+  font-size: var(--reader-size);
   line-height: 1.98;
   line-break: strict;
   text-wrap: pretty;
 }
 
-:root[data-size='small'] .prose {
-  --text-size: 1rem;
-}
-
-:root[data-size='large'] .prose {
-  --text-size: 1.28rem;
-}
-
 :root[data-theme='dark'] .prose {
-  --code-bg: #222528;
+  --code-bg: var(--surface);
 }
 
 .prose > * + * {
@@ -360,18 +351,6 @@
 }
 
 @media (width <= 680px) {
-  .prose {
-    --text-size: 1.04rem;
-  }
-
-  :root[data-size='small'] .prose {
-    --text-size: 0.96rem;
-  }
-
-  :root[data-size='large'] .prose {
-    --text-size: 1.17rem;
-  }
-
   .prose h2 {
     font-size: 1.32em;
   }

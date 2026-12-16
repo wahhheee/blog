@@ -18,7 +18,7 @@ export function setupTheme() {
     root.dataset.theme = dark ? 'dark' : 'light'
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', dark ? '#191a1c' : '#fcfbf9')
+      ?.setAttribute('content', dark ? '#000000' : '#fcfbf9')
     for (const button of choices)
       button.setAttribute('aria-pressed', String(button.dataset.themeChoice === choice))
     document.dispatchEvent(new Event('themechange'))

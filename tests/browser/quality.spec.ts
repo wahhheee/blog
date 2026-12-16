@@ -12,7 +12,7 @@ test('窄屏、平板和桌面无横向溢出，导航按钮在同一行', async
     await page.evaluate(async () => {
       await document.fonts.ready
     })
-    for (const width of [320, 390, 660, 680, 768, 841, 1024, 1248, 1440]) {
+    for (const width of [320, 390, 660, 680, 768, 841, 1024, 1247, 1248, 1440, 1920, 2560]) {
       await page.setViewportSize({ width, height: 820 })
       const size = await page.evaluate(() => {
         const root = document.documentElement

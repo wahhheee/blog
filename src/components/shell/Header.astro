@@ -10,11 +10,12 @@ import ArrowUpRight from '@lucide/astro/icons/arrow-up-right'
 import Rss from '@lucide/astro/icons/rss'
 import { pathTo } from '../../lib/paths'
 import { site } from '../../site'
-import Wordmark from '../ui/Wordmark.astro'
 import Dialog from '../ui/Dialog.astro'
 import GitHub from '../ui/GitHub.astro'
 
 const page = Astro.url.pathname
+const avatar = new URL(new URL(site.github).pathname, 'https://avatars.githubusercontent.com')
+avatar.searchParams.set('s', '96')
 const links = [
   { label: '首页', path: '' },
   { label: '归档', path: 'archive/' },
@@ -39,7 +40,20 @@ const themes = [
 <header class="site-header" data-header>
   <div class="wrap header-inner">
     <a class="brand" href={pathTo()} aria-label={`${site.name} 首页`}>
-      <Wordmark />
+      <span class="avatar" aria-hidden="true">
+        {site.name.slice(0, 1)}
+        <img
+          src={avatar.href}
+          alt=""
+          width="40"
+          height="40"
+          loading="lazy"
+          decoding="async"
+          fetchpriority="low"
+          referrerpolicy="no-referrer"
+          crossorigin="anonymous"
+        />
+      </span>
     </a>
     <nav class="desktop-nav" aria-label="主导航">
       {links.map(({ href, label, current }) => (

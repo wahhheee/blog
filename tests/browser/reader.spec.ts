@@ -3,6 +3,45 @@ import { absolute } from '../../src/lib/paths.ts'
 
 const article = 'posts/quiet-interactions/'
 
+test('宽屏正文随可用空间增加，行长受字号限制，目录和工具保持对齐', async ({ page }) => {
+  await page.goto(article)
+  const measure = () =>
+    page.locator('.prose').evaluate((prose) => {
+      const box = prose.getBoundingClientRect()
+      const side = document.querySelector('.reader-sidebar')?.getBoundingClientRect()
+      const header = document.querySelector('.header-inner')?.getBoundingClientRect()
+      if (!side || !header) throw new Error('缺少阅读工具栏或导航栏')
+      return {
+        left: box.left,
+        width: box.width,
+        columns: box.width / parseFloat(getComputedStyle(prose).fontSize),
+        gap: side.left - box.right,
+        tools: side.left,
+        offset: Math.abs(header.right - side.right),
+      }
+    })
+  let previous = 0
+  for (const width of [1248, 1440, 1920, 2560]) {
+    await page.setViewportSize({ width, height: 960 })
+    const metrics = await measure()
+    expect(metrics.width).toBeGreaterThanOrEqual(previous)
+    expect(metrics.width).toBeGreaterThan(width >= 1920 ? 900 : 700)
+    expect(metrics.gap).toBeGreaterThan(32)
+    expect(metrics.offset).toBeLessThan(1)
+    expect(metrics.columns).toBeLessThanOrEqual(48.1)
+    previous = metrics.width
+  }
+  const wide = await measure()
+  for (const label of ['小号', '大号']) {
+    await page.getByRole('button', { name: '调整字号' }).click()
+    await page.getByRole('button', { name: label }).click()
+    const adjusted = await measure()
+    expect(adjusted.columns).toBeLessThanOrEqual(48.1)
+    expect(adjusted.left).toBeCloseTo(wide.left, 0)
+    expect(adjusted.tools).toBeCloseTo(wide.tools, 0)
+  }
+})
+
 test('收藏可跨页面增删，正常打开从头开始，书架可回到阅读位置', async ({ page }) => {
   await page.goto('./')
   const save = page.locator('.save-button').first()

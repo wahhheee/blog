@@ -40,7 +40,7 @@ const preview = !isPublished(post.data)
   <div slot="progress" class="reading-progress" aria-hidden="true">
     <span data-progress></span>
   </div>
-  <div class="narrow reader-layout" data-post={post.id}>
+  <div class="reader-layout" data-post={post.id}>
     <Tools headings={contents} id={post.id} comments={comments} />
     <article class="reader-article">
       <header class="article-heading">

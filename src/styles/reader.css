@@ -17,7 +17,33 @@
 }
 
 .reader-layout {
+  --reader-size: clamp(1.1rem, 0.95rem + 0.25vw, 1.25rem);
+  --sidebar-width: clamp(13.5rem, 12.5vw, 15rem);
+  --sidebar-gap: clamp(2rem, 4vw, 4.5rem);
+
   position: relative;
+  max-width: min(var(--measure), 48 * var(--reader-size));
+  margin-inline: auto;
+}
+
+:root[data-size='small'] .reader-layout {
+  --reader-size: clamp(1rem, 0.875rem + 0.2vw, 1.125rem);
+}
+
+:root[data-size='large'] .reader-layout {
+  --reader-size: clamp(1.28rem, 1.1rem + 0.3vw, 1.45rem);
+}
+
+@media screen and (width >= 78rem) {
+  /* 给目录预留固定位置。切换字号只收放正文右边缘，不移动行首和工具栏。 */
+  .js .reader-layout {
+    max-width: none;
+    padding-right: calc(var(--sidebar-width) + var(--sidebar-gap));
+  }
+
+  .reader-layout > :is(.reader-article, .more-posts, .comments) {
+    max-width: calc(48 * var(--reader-size));
+  }
 }
 
 .article-heading {
@@ -31,7 +57,7 @@
 }
 
 .article-heading h1 {
-  font-size: clamp(1.84rem, 4vw, 2.5rem);
+  font-size: clamp(1.84rem, min(4vw, 1.75rem + 1vw), 2.8rem);
   letter-spacing: -0.035em;
   line-height: 1.38;
   text-wrap: balance;
@@ -44,7 +70,7 @@
   flex-wrap: wrap;
   gap: 0.45rem 1.05rem;
   margin-top: 1.25rem;
-  font-size: 0.87rem;
+  font-size: clamp(0.87rem, 0.74rem + 0.16vw, 0.94rem);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -117,8 +143,8 @@
   position: absolute;
   top: clamp(7.75rem, 12vw, 11rem);
   bottom: 0;
-  left: calc(100% + clamp(2rem, 4.2vw, 4.75rem));
-  width: 13.5rem;
+  right: 0;
+  width: var(--sidebar-width);
   pointer-events: none;
 }
 
@@ -166,10 +192,11 @@
 
 .desktop-contents {
   margin-top: 1.8rem;
+  font-size: clamp(1rem, 0.85rem + 0.18vw, 1.08rem);
 }
 
 .desktop-contents h2 {
-  font-size: 0.94rem;
+  font-size: 0.94em;
   font-weight: 620;
   margin-bottom: 1rem;
 }
@@ -184,7 +211,7 @@
 }
 
 .contents a {
-  font-size: 0.86rem;
+  font-size: 0.86em;
   font-weight: 450;
   padding: 0.32rem 0.76rem;
   color: var(--muted);
@@ -196,7 +223,7 @@
 }
 
 .contents .sub-heading {
-  font-size: 0.82rem;
+  font-size: 0.82em;
   padding-left: 1.68rem;
 }
 
@@ -316,6 +343,18 @@
 }
 
 @media (width <= 680px) {
+  .reader-layout {
+    --reader-size: 1.04rem;
+  }
+
+  :root[data-size='small'] .reader-layout {
+    --reader-size: 0.96rem;
+  }
+
+  :root[data-size='large'] .reader-layout {
+    --reader-size: 1.17rem;
+  }
+
   .article-heading {
     padding-block: 1.85rem 1.6rem;
     margin-bottom: 1.9rem;

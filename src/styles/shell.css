@@ -11,7 +11,7 @@
 }
 
 @supports (backdrop-filter: blur(8px)) {
-  .site-header {
+  :root:not([data-theme='dark']) .site-header {
     background-color: color-mix(in srgb, var(--canvas) 88%, transparent);
     backdrop-filter: saturate(140%) blur(16px);
   }
@@ -34,15 +34,56 @@
 
 .brand {
   display: inline-grid;
-  place-content: center;
+  place-items: center;
+  flex: none;
   width: 2.75rem;
   height: 2.75rem;
   margin-left: -0.15rem;
-  color: var(--ink);
+  border-radius: 50%;
 }
 
-.wordmark {
-  width: 2.65rem;
+.avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  font: italic 650 1.35rem/1 var(--font);
+  border-radius: 50%;
+  background: var(--wash);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity var(--fast) ease;
+}
+
+.avatar img.loaded {
+  background-color: var(--wash);
+  opacity: 1;
+}
+
+.avatar::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 0.54rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 0 2px var(--canvas);
+}
+
+.brand:focus-visible .avatar::after {
+  animation: dot-hop 540ms var(--ease);
 }
 
 .desktop-nav {
@@ -214,7 +255,7 @@
 }
 
 .about > p {
-  font-size: 1.05rem;
+  font-size: clamp(1.05rem, 0.9rem + 0.25vw, 1.2rem);
   line-height: 2;
   margin-bottom: 1.2rem;
   color: var(--body);
@@ -251,7 +292,7 @@
 }
 
 @media (hover: hover) {
-  .brand:hover .wordmark circle {
+  .brand:hover .avatar::after {
     animation: dot-hop 540ms var(--ease);
   }
 
@@ -325,9 +366,8 @@
     display: inline-grid;
   }
 
-  .brand,
-  .wordmark {
-    width: 2.35rem;
+  .avatar {
+    width: 2.2rem;
   }
 
   .header-tools :is(.icon-button, .search-trigger) {

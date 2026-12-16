@@ -10,6 +10,16 @@ const search = document.querySelector<HTMLDialogElement>('dialog#search')
 if (search) setupSearch(search)
 setupShelf()
 
+// 网络慢或图片不可用时保留首字母，图片就绪后再淡入。
+const avatar = document.querySelector<HTMLImageElement>('.avatar img')
+if (avatar) {
+  const reveal = () => {
+    avatar.classList.add('loaded')
+  }
+  if (avatar.naturalWidth) reveal()
+  else avatar.addEventListener('load', reveal, { once: true })
+}
+
 const header = document.querySelector('[data-header]')
 function onScroll() {
   header?.classList.toggle('scrolled', window.scrollY > 6)

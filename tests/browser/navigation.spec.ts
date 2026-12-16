@@ -4,16 +4,27 @@ import { featuredProjects, projects, site } from '../../src/site.ts'
 
 const production = `http://127.0.0.1:4461${pathTo()}`
 const article = 'posts/quiet-interactions/'
+const avatar = `https://avatars.githubusercontent.com${new URL(site.github).pathname}?s=96`
 
-test('正式首页首屏没有评论、搜索或第三方网络请求', async ({ page }) => {
+test('正式首页首屏仅头像可访问外站，评论和搜索按需加载', async ({ page }) => {
   const requests: string[] = []
   page.on('request', (request) => requests.push(request.url()))
+  await page.route(avatar, (route) =>
+    route.fulfill({
+      contentType: 'image/svg+xml',
+      headers: { 'Access-Control-Allow-Origin': '*' },
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"/>',
+    }),
+  )
   await page.goto(production)
   await expect(page.locator('html')).toHaveAttribute('data-mode', 'production')
   await expect(page.getByRole('heading', { level: 1 })).toContainText(site.name)
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', absolute())
   await expect(page.locator('[data-comments]')).toHaveCount(0)
-  expect(requests.every((url) => url.startsWith(production))).toBe(true)
+  const portrait = page.locator('.avatar img')
+  await expect(portrait).toHaveAttribute('referrerpolicy', 'no-referrer')
+  await expect(portrait).toHaveCSS('opacity', '1')
+  expect(requests.filter((url) => !url.startsWith(production))).toEqual([avatar])
   expect(requests.some((url) => url.endsWith('.json'))).toBe(false)
   const featured = featuredProjects()
   await expect(page.locator('.project-card')).toHaveCount(featured.length)
@@ -30,6 +41,28 @@ test('正式首页首屏没有评论、搜索或第三方网络请求', async ({
   ).toHaveAttribute('href', pathTo('archive/'))
   await page.goto(production + 'projects/')
   await expect(page.locator('.project-details')).toHaveCount(projects.length)
+})
+
+test('头像加载失败时保留首字母和首页入口，导航不会移位', async ({ page }) => {
+  const pending = Promise.withResolvers<undefined>()
+  await page.route(avatar, async (route) => {
+    await pending.promise
+    await route.abort()
+  })
+  const failed = page.waitForEvent('requestfailed', (request) => request.url() === avatar)
+  await page.goto(article, { waitUntil: 'domcontentloaded' })
+  // WebKit 会等图片请求结束才完成 fonts.ready，此处只比较与字体无关的左边界。
+  const navLeft = () =>
+    page.locator('.desktop-nav').evaluate((el) => el.getBoundingClientRect().left)
+  const before = await navLeft()
+  pending.resolve(undefined)
+  await failed
+  const home = page.getByRole('link', { name: `${site.name} 首页` })
+  await expect(home).toHaveText(site.name.slice(0, 1))
+  await expect(home.locator('img')).toHaveCSS('opacity', '0')
+  expect(await navLeft()).toBe(before)
+  await home.click()
+  await expect(page).toHaveURL('./')
 })
 
 test('搜索可连续打开、清空、用中文多词检索正文，再用回车跳转', async ({ page }) => {
@@ -98,14 +131,22 @@ test('跟随系统、手动选色和跨页面外观一致', async ({ page }) => 
   await page.emulateMedia({ colorScheme: 'dark' })
   await page.goto('./')
   const root = page.locator('html')
-  await expect(root).toHaveAttribute('data-theme', 'dark')
+  const bar = page.locator('meta[name="theme-color"]')
+  async function checkDark() {
+    await expect(root).toHaveAttribute('data-theme', 'dark')
+    await expect(root).toHaveCSS('background-color', 'rgb(0, 0, 0)')
+    await expect(page.locator('.site-header')).toHaveCSS('background-color', 'rgb(0, 0, 0)')
+    await expect(bar).toHaveAttribute('content', '#000000')
+  }
+  await checkDark()
   await page.emulateMedia({ colorScheme: 'light' })
   await expect(root).toHaveAttribute('data-theme', 'light')
+  await expect(bar).toHaveAttribute('content', '#fcfbf9')
   await page.getByRole('button', { name: '选择主题' }).click()
   await page.getByRole('button', { name: '深色', exact: true }).click()
-  await expect(root).toHaveAttribute('data-theme', 'dark')
+  await checkDark()
   await page.reload()
-  await expect(root).toHaveAttribute('data-theme', 'dark')
+  await checkDark()
   await page.locator('.desktop-nav').getByText('关于').click()
   await expect(root).toHaveAttribute('data-theme', 'dark')
   await page.getByRole('button', { name: '选择主题' }).click()

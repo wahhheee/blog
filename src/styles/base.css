@@ -36,7 +36,8 @@
   --font: geist, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
   --serif: newsreader, georgia, 'Times New Roman', serif;
   --mono: 'SFMono-Regular', consolas, 'Liberation Mono', monospace;
-  --wrap: 55rem;
+  --wrap: clamp(55rem, 32rem + 38vw, 78rem);
+  --measure: clamp(42rem, 29rem + 21vw, 55rem);
   --gutter: clamp(1.3rem, 6vw, 4.5rem);
   --header: 5rem;
   --radius: 18px;
@@ -49,21 +50,21 @@
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --canvas: #191a1c;
-  --surface: #222326;
-  --ink: #f1f0ed;
-  --body: #d6d5d3;
-  --muted: #acaeae;
-  --soft: #a3a4a7;
-  --line: #333538;
-  --strong-line: #45474b;
-  --wash: #282a2e;
-  --active: #34363a;
+  --canvas: #000;
+  --surface: #121214;
+  --ink: #eeedea;
+  --body: #cdccca;
+  --muted: #a4a4a7;
+  --soft: #97979c;
+  --line: #28282c;
+  --strong-line: #404045;
+  --wash: #1c1c1f;
+  --active: #2b2b30;
   --accent: #ff946e;
   --signal: #ff784d;
-  --tint: #442d25;
+  --tint: #361f17;
   --cool: #9bbcf1;
-  --cool-tint: #273448;
+  --cool-tint: #192536;
   --shadow: 0 16px 60px -16px #0008, 0 2px 6px #0002;
 }
 
@@ -200,7 +201,7 @@ body {
 }
 
 .narrow {
-  max-width: 42rem;
+  max-width: var(--measure);
   margin-inline: auto;
 }
 

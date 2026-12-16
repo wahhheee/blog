@@ -90,7 +90,7 @@ const schema = {
           theme === 'dark' ||
           (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
         root.dataset.theme = dark ? 'dark' : 'light'
-        document.querySelector('meta[name="theme-color"]').content = dark ? '#191a1c' : '#fcfbf9'
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#000000' : '#fcfbf9'
       })()
     </script>
     <slot name="head" />
