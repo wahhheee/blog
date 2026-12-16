@@ -25,12 +25,19 @@ document.addEventListener('keydown', (event) => {
   const target = event.target
   const typing =
     target instanceof HTMLElement &&
-    (target.isContentEditable || target.matches('input, textarea, select'))
+    (target.isContentEditable || target.matches('input, textarea, select')) &&
+    !target.closest('dialog:not([open])')
+  const slash =
+    event.key === '/' || (event.code === 'Slash' && !event.shiftKey && event.key === 'Unidentified')
   if (
     ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') ||
-    (event.key === '/' && !typing && !event.ctrlKey && !event.metaKey)
+    (slash && !typing && !event.ctrlKey && !event.metaKey)
   ) {
     event.preventDefault()
+    // 从页面背景调用快捷键时，为原生弹窗提供明确的焦点返回位置。
+    if (document.activeElement === document.body && !document.querySelector('dialog[open]')) {
+      document.querySelector<HTMLButtonElement>('.search-trigger')?.focus({ preventScroll: true })
+    }
     openDialog('search')
   }
 })
