@@ -72,6 +72,10 @@ html:has(dialog[open]) {
   margin: 1.3rem 0 0.6rem;
 }
 
+.search-bar {
+  position: relative;
+}
+
 .search-bar:focus-within,
 .feed-copy:focus-within {
   border-color: var(--strong-line);
@@ -96,6 +100,15 @@ html:has(dialog[open]) {
   display: none;
 }
 
+.search-bar input {
+  padding-right: 2.5rem;
+}
+
+.search-bar button {
+  position: absolute;
+  right: 0.3rem;
+}
+
 .subscribe-content p {
   color: var(--muted);
   font-size: 0.95rem;
@@ -112,6 +125,7 @@ html:has(dialog[open]) {
 }
 
 .result-summary {
+  min-height: 1.5rem;
   margin: 1.25rem 0 0.65rem;
 }
 
@@ -122,10 +136,15 @@ html:has(dialog[open]) {
   margin-inline: -0.5rem;
   padding: 0.16rem;
   scrollbar-width: thin;
+  scrollbar-gutter: stable;
 }
 
-.result-list:empty {
-  display: none;
+[data-results] {
+  height: clamp(7rem, 80dvh - 17rem, 22rem);
+}
+
+[data-shelf-list] {
+  height: clamp(7rem, 80dvh - 14rem, 16.5rem);
 }
 
 .result-list a {
@@ -226,8 +245,12 @@ html:has(dialog[open]) {
 }
 
 .shelf-empty {
+  display: grid;
+  height: 100%;
+  place-items: center;
   text-align: center;
-  padding: 3rem 1rem;
+  padding: 1rem;
+  text-wrap: balance;
   font-size: 0.88rem;
 }
 
@@ -300,6 +323,10 @@ html:has(dialog[open]) {
     max-height: 50dvh;
   }
 
+  [data-results] {
+    height: clamp(6.5rem, 86dvh - 12rem, 20rem);
+  }
+
   .result-list a {
     gap: 0.2rem 0.7rem;
   }
@@ -310,5 +337,28 @@ html:has(dialog[open]) {
 
   .toast {
     bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media (height <= 520px) {
+  .dialog {
+    margin-top: 3dvh;
+    max-height: 94dvh;
+  }
+
+  .keyboard-hints {
+    display: none;
+  }
+
+  .dialog-heading {
+    margin-bottom: 0.4rem;
+  }
+
+  .result-summary {
+    margin-block: 0.6rem 0.35rem;
+  }
+
+  .result-list {
+    height: max(5.5rem, 90dvh - 12rem);
   }
 }

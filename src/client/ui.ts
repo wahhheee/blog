@@ -66,6 +66,15 @@ export function setupDialogs() {
     })
     dialog.addEventListener('click', (event) => {
       if (event.target === dialog) closeDialog(dialog)
+      if (
+        !event.defaultPrevented &&
+        event.target instanceof Element &&
+        event.target.closest('a:not([data-open])') &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.shiftKey
+      )
+        dialog.close()
     })
     dialog.addEventListener('close', () => {
       if (dialog.contains(toast) && toast) {

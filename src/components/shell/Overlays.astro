@@ -18,6 +18,8 @@ const feed = absolute('rss.xml')
       type="search"
       id="search-field"
       aria-label="搜索文章、标签和项目"
+      aria-controls="search-results"
+      aria-describedby="search-summary"
       placeholder="搜索文章、标签和项目…"
       autocomplete="off"
       maxlength="120"
@@ -28,8 +30,9 @@ const feed = absolute('rss.xml')
       <X size={16} />
     </button>
   </div>
-  <p class="result-summary" data-search-status role="status"></p>
-  <div class="result-list" data-results></div>
+  <p class="result-summary" id="search-summary" data-search-status role="status"></p>
+  <div class="result-list" id="search-results" data-results></div>
+  <p class="sr-only" role="status" data-selection></p>
   <div class="keyboard-hints" aria-hidden="true">
     <span>
       <kbd>↑</kbd>

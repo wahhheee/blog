@@ -11,7 +11,9 @@ function preference() {
 
 export function setupTheme() {
   const choices = document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]')
-  const apply = (choice = preference()) => {
+  let selected = preference()
+  const apply = (choice = selected) => {
+    selected = choice
     const dark = choice === 'dark' || (choice === 'auto' && system.matches)
     root.dataset.theme = dark ? 'dark' : 'light'
     document
@@ -25,7 +27,7 @@ export function setupTheme() {
   for (const button of choices) {
     button.addEventListener('click', () => {
       const choice = button.dataset.themeChoice
-      if (!choice || choice === preference()) return
+      if (!choice || choice === selected) return
       if (!write('theme', choice)) announce('主题仅在本页生效')
       if (typeof document.startViewTransition !== 'function' || reduced.matches) {
         apply(choice)
@@ -44,9 +46,9 @@ export function setupTheme() {
     apply()
   })
   window.addEventListener('storage', (event) => {
-    if (event.key === 'blog:theme' || event.key === null) apply()
+    if (event.key === 'blog:theme' || event.key === null) apply(preference())
   })
   window.addEventListener('pageshow', (event) => {
-    if (event.persisted) apply()
+    if (event.persisted) apply(preference())
   })
 }

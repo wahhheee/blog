@@ -44,12 +44,6 @@ function addHeadingLinks(prose: HTMLElement, id: string) {
     })
     heading.append(button)
   }
-  const dialog = document.querySelector<HTMLDialogElement>('dialog#toc')
-  for (const link of dialog?.querySelectorAll('a') ?? []) {
-    link.addEventListener('click', () => {
-      dialog?.close()
-    })
-  }
 }
 
 function addCodeTools(prose: HTMLElement) {

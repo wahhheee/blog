@@ -47,6 +47,7 @@ export function setupSearch(dialog: HTMLDialogElement) {
   const container = dialog.querySelector<HTMLElement>('[data-results]')
   const status = dialog.querySelector<HTMLElement>('[data-search-status]')
   const clear = dialog.querySelector<HTMLButtonElement>('[data-clear]')
+  const spoken = dialog.querySelector('[data-selection]')
   if (!input || !container || !status || !clear) return
 
   let items: SearchItem[] | undefined
@@ -59,7 +60,11 @@ export function setupSearch(dialog: HTMLDialogElement) {
     selected = index
     const active = links[index]
     active?.setAttribute('data-selected', '')
-    if (scroll) active?.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+    if (scroll) {
+      active?.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+      if (spoken)
+        spoken.textContent = `第 ${index + 1} 项，${active?.querySelector('strong')?.textContent ?? ''}`
+    }
   }
 
   const render = () => {
@@ -67,7 +72,7 @@ export function setupSearch(dialog: HTMLDialogElement) {
     const terms = keywords(input.value)
     const results = search(items, terms)
     status.textContent = !terms.length
-      ? '最新文章与常用入口'
+      ? '文章与常用入口'
       : results.length
         ? `找到 ${results.length} 个结果`
         : '没有匹配的内容，试试其他关键词。'
@@ -83,6 +88,7 @@ export function setupSearch(dialog: HTMLDialogElement) {
     })
     if (terms.length && results.length > links.length) status.textContent += '，显示最相关的 40 条'
     container.replaceChildren(...links)
+    if (spoken) spoken.textContent = ''
     container.scrollTop = 0
     select(terms.length ? 0 : -1, false)
   }
